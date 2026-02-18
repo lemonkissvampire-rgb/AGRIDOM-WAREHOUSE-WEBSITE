@@ -1,0 +1,28 @@
+<?php
+
+
+//This is the access privilege file
+$is_admin=false;
+
+$current_user_roles='H18';
+
+$current_user_parent_role_seq='H1::H2::H3::H18';
+
+$current_user_profiles=array(22,);
+
+$profileGlobalPermission=array('1'=>1,'2'=>1,);
+
+$profileTabsPermission=array('1'=>0,'2'=>1,'4'=>0,'6'=>0,'7'=>1,'8'=>0,'9'=>0,'10'=>1,'13'=>0,'14'=>0,'15'=>0,'16'=>0,'18'=>1,'19'=>1,'20'=>0,'21'=>1,'22'=>0,'23'=>0,'25'=>0,'26'=>1,'33'=>0,'36'=>1,'37'=>0,'38'=>1,'39'=>1,'40'=>1,'42'=>0,'43'=>1,'44'=>1,'45'=>1,'47'=>0,'48'=>1,'50'=>0,'51'=>0,'52'=>0,'53'=>0,'54'=>1,'55'=>1,'56'=>1,'57'=>0,'58'=>0,'59'=>0,'60'=>0,'28'=>1,'3'=>0,);
+
+$profileActionPermission=array(2=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,10=>0,14=>1,),4=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,8=>0,10=>0,14=>0,),6=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,8=>0,10=>0,14=>0,),7=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,8=>0,9=>0,10=>0,14=>1,),8=>array(0=>0,1=>0,2=>1,4=>0,7=>0,6=>0,),9=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,14=>1,),10=>array(0=>0,1=>0,2=>1,4=>0,7=>0,),13=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,8=>0,10=>0,14=>1,),14=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,10=>0,14=>1,),15=>array(0=>1,1=>1,2=>1,4=>0,7=>1,14=>1,),16=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,14=>1,),18=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,10=>0,14=>1,),19=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,10=>0,),20=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,14=>0,),21=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,14=>1,),22=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,14=>1,),23=>array(0=>1,1=>1,2=>1,4=>0,7=>1,5=>1,6=>1,14=>1,),25=>array(0=>1,1=>0,2=>0,4=>0,7=>0,6=>0,13=>0,),33=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>1,6=>0,10=>1,14=>0,),37=>array(0=>0,1=>0,2=>1,4=>0,7=>0,5=>0,6=>0,10=>0,14=>1,),42=>array(0=>1,1=>1,2=>1,4=>0,7=>1,5=>0,6=>0,10=>0,14=>1,),43=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,10=>0,14=>1,),44=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,10=>0,14=>1,),45=>array(0=>1,1=>1,2=>1,4=>1,7=>1,5=>0,6=>0,10=>0,14=>1,),47=>array(0=>0,1=>0,2=>1,4=>0,7=>0,),50=>array(0=>0,1=>0,2=>1,3=>0,4=>0,7=>0,14=>0,),51=>array(0=>0,1=>0,2=>1,3=>0,4=>0,7=>0,14=>0,),52=>array(0=>0,1=>0,2=>1,3=>0,4=>0,7=>0,14=>1,),53=>array(0=>1,1=>1,2=>1,3=>0,4=>0,7=>1,14=>0,),54=>array(0=>0,1=>0,2=>0,3=>0,4=>0,7=>0,),55=>array(0=>0,1=>0,2=>0,3=>0,4=>0,7=>0,),56=>array(0=>0,1=>0,2=>0,3=>0,4=>0,7=>0,),57=>array(0=>0,1=>0,2=>1,3=>0,4=>0,7=>0,14=>0,15=>1,16=>1,17=>1,),58=>array(0=>0,1=>0,2=>1,3=>0,4=>0,7=>0,5=>0,6=>0,8=>1,10=>1,14=>0,15=>1,16=>1,17=>1,),59=>array(0=>1,1=>1,2=>1,4=>0,7=>1,5=>1,6=>1,8=>1,10=>1,),60=>array(0=>1,1=>1,2=>1,4=>0,7=>1,5=>1,6=>1,8=>1,10=>1,),26=>array(14=>1,),);
+
+$current_user_groups=array(4,85,151,329,330,3,);
+
+$subordinate_roles=array('H19','H37','H46','H47','H62',);
+
+$parent_roles=array('H1','H2','H3',);
+
+$subordinate_roles_users=array('H19'=>array(10,33,76,77,78,129,131,175,207,308,),'H37'=>array(86,87,148,158,183,),'H46'=>array(100,101,102,103,105,106,108,109,110,111,112,113,114,116,117,118,119,120,121,122,123,124,125,126,127,128,130,132,133,134,135,136,137,138,139,211,213,216,217,221,222,223,225,229,231,232,235,237,242,244,245,256,271,282,284,306,313,316,323,324,325,326,327,332,334,366,367,373,374,375,386,388,391,392,393,408,410,),'H47'=>array(188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,208,209,210,212,214,215,218,219,220,224,226,227,228,230,233,234,236,238,239,240,241,243,253,254,255,272,273,274,279,281,283,285,286,295,296,297,298,299,309,312,314,315,318,331,333,338,339,340,341,342,343,344,345,346,347,348,349,359,368,369,370,371,372,380,383,384,385,389,394,395,396,397,398,405,407,409,),'H62'=>array(104,),);
+
+$user_info=array('user_name'=>'ssmalangis','is_admin'=>'off','user_password'=>'$2y$10$dJOCrC7g8mh/zxK4Fed/n.FoeddOgVruhg.vrkynbNPNOIh2BYqmm','confirm_password'=>'$2y$10$dJOCrC7g8mh/zxK4Fed/n.FoeddOgVruhg.vrkynbNPNOIh2BYqmm','first_name'=>'Shella','last_name'=>'Malangis','roleid'=>'H18','email1'=>'ssmalangis@sfgroupcompanies.com','status'=>'Active','activity_view'=>'Today','lead_view'=>'Today','hour_format'=>'12','end_hour'=>'','start_hour'=>'09:00','is_owner'=>'','title'=>'Internal Quality Assurance Manager','phone_work'=>'','department'=>'','phone_mobile'=>'','reports_to_id'=>'','phone_other'=>'','email2'=>'','phone_fax'=>'','secondaryemail'=>'','phone_home'=>'','date_format'=>'dd-mm-yyyy','signature'=>'','description'=>'','address_street'=>'','address_city'=>'','address_state'=>'','address_postalcode'=>'','address_country'=>'','accesskey'=>'cCiRrRDBvWAKitAv','time_zone'=>'Asia/Brunei','currency_id'=>'1','currency_grouping_pattern'=>'123,456,789','currency_decimal_separator'=>'.','currency_grouping_separator'=>',','currency_symbol_placement'=>'$1.0','imagename'=>'0','internal_mailer'=>'0','theme'=>'softed','language'=>'en_us','reminder_interval'=>'','phone_crm_extension'=>'','no_of_currency_decimals'=>'2','truncate_trailing_zeros'=>'0','dayoftheweek'=>'Sunday','callduration'=>'5','othereventduration'=>'5','calendarsharedtype'=>'public','default_record_view'=>'Summary','leftpanelhide'=>'0','rowheight'=>'medium','defaulteventstatus'=>'','defaultactivitytype'=>'','hidecompletedevents'=>'0','defaultcalendarview'=>'','defaultlandingpage'=>'Home','userlabel'=>'Shella Malangis','rpas_no'=>'','rpas_no_exp_date'=>'','assigned_ground_crew'=>'0','drivers_license_no'=>'','drivers_license_no_exp_date'=>'','not_system_user'=>'0','esign_photo'=>'','currency_name'=>'Philippines, Pesos','currency_code'=>'PHP','currency_symbol'=>'Php','conv_rate'=>'1.00000','record_id'=>'','id'=>'89');
+?>

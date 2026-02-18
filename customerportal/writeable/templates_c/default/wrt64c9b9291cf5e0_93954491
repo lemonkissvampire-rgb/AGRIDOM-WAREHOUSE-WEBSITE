@@ -1,0 +1,33 @@
+<?php
+/* Smarty version 3.1.39, created on 2023-08-02 04:02:17
+  from 'C:\xampp\htdocs\ssms\customerportal\layouts\default\templates\Footer.tpl' */
+
+/* @var Smarty_Internal_Template $_smarty_tpl */
+if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
+  'version' => '3.1.39',
+  'unifunc' => 'content_64c9b9291c6514_50115697',
+  'has_nocache_code' => false,
+  'file_dependency' => 
+  array (
+    '4a32a7820f3e79d711d4ca2b47845c3e6c731495' => 
+    array (
+      0 => 'C:\\xampp\\htdocs\\ssms\\customerportal\\layouts\\default\\templates\\Footer.tpl',
+      1 => 1690941735,
+      2 => 'file',
+    ),
+  ),
+  'includes' => 
+  array (
+  ),
+),false)) {
+function content_64c9b9291c6514_50115697 (Smarty_Internal_Template $_smarty_tpl) {
+?>fdfdfsdf
+</div>
+</body>
+</html>
+<br>
+<br>
+<br>
+
+fdfsfd<?php }
+}

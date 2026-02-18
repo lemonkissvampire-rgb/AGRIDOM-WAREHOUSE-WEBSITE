@@ -1,0 +1,269 @@
+Traced on 2025-02-06 06:28:30
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3853<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::3934<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::831<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-03-24 07:12:45
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/models/Record.php::getInstance::305<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/PDFGenerator.php::getInstanceById::117<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::createPage::120<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::displayPreLastPage::105<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/PDFGenerator.php::display::249<br>
+/home/agridomc/public_html/warehouse/include/InventoryPDFController.php::generate::89<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/models/Record.php::Output::332<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/views/SendEmail.php::getPDFFileName::23<br>
+/home/agridomc/public_html/warehouse/includes/runtime/Controller.php::composeMailData::64<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/views/ComposeEmail.php::invokeExposedMethod::260<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::process::224<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-04-07 02:21:27
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/models/Record.php::getInstance::305<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/PDFGenerator.php::getInstanceById::117<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::createPage::120<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::displayPreLastPage::105<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/PDFGenerator.php::display::249<br>
+/home/agridomc/public_html/warehouse/include/InventoryPDFController.php::generate::89<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/models/Record.php::Output::332<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/views/SendEmail.php::getPDFFileName::23<br>
+/home/agridomc/public_html/warehouse/includes/runtime/Controller.php::composeMailData::64<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/views/ComposeEmail.php::invokeExposedMethod::260<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::process::224<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-05-06 02:06:57
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3883<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::3964<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::860<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-05-06 02:07:02
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3883<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::3964<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::860<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-05-06 02:07:15
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3883<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::3964<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::860<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-05-28 01:56:44
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/models/Record.php::getInstance::305<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::getInstanceById::124<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::displayPreLastPage::116<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/PDFGenerator.php::display::249<br>
+/home/agridomc/public_html/warehouse/include/InventoryPDFController.php::generate::89<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/models/Record.php::Output::332<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/views/SendEmail.php::getPDFFileName::23<br>
+/home/agridomc/public_html/warehouse/includes/runtime/Controller.php::composeMailData::64<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/views/ComposeEmail.php::invokeExposedMethod::260<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::process::224<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-05-29 01:49:30
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/models/Record.php::getInstance::305<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::getInstanceById::124<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/inventory/ContentViewer.php::displayPreLastPage::116<br>
+/home/agridomc/public_html/warehouse/vtlib/Vtiger/PDF/PDFGenerator.php::display::249<br>
+/home/agridomc/public_html/warehouse/include/InventoryPDFController.php::generate::89<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/models/Record.php::Output::332<br>
+/home/agridomc/public_html/warehouse/modules/Inventory/views/SendEmail.php::getPDFFileName::23<br>
+/home/agridomc/public_html/warehouse/includes/runtime/Controller.php::composeMailData::64<br>
+/home/agridomc/public_html/warehouse/modules/Vtiger/views/ComposeEmail.php::invokeExposedMethod::260<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::process::224<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-07-03 10:13:48
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3924<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::4002<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::860<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-07-03 10:13:55
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3924<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::4002<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::860<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-07-03 10:13:58
+FileAccessForInclusion - 
+/home/agridomc/public_html/warehouse/include/utils/CommonUtils.php::checkFileAccessForInclusion::388<br>
+/home/agridomc/public_html/warehouse/data/CRMEntity.php::checkFileAccessForInclusion::57<br>
+/home/agridomc/public_html/warehouse/include/utils/ListViewUtils.php::getInstance::777<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::listQueryNonAdminChange::3924<br>
+/home/agridomc/public_html/warehouse/modules/Reports/ReportRun.php::sGetSQLforReport::4002<br>
+/home/agridomc/public_html/warehouse/modules/Reports/models/Record.php::GenerateReport::860<br>
+/home/agridomc/public_html/warehouse/modules/Reports/views/Detail.php::getReportData::62<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::preProcess::76<br>
+/home/agridomc/public_html/warehouse/includes/main/WebUI.php::triggerPreProcess::223<br>
+/home/agridomc/public_html/warehouse/index.php::process::20<br>
+Traced on 2025-09-05 10:23:53
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\includes\Loader.php::checkFileAccessForInclusion::65<br>
+C:\xampp\htdocs\ssms\includes\Loader.php::includeOnce::191<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::vimport::15<br>
+C:\xampp\htdocs\ssms\index.php::include_once::17<br>
+Traced on 2025-09-29 00:32:23
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\include\utils\ListViewUtils.php::getInstance::777<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::listQueryNonAdminChange::3961<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::sGetSQLforReport::4039<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::GenerateReport::6415<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::generateHtmlReport::358<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::getEmailContent::204<br>
+C:\xampp\htdocs\ssms\modules\FleetPORequest\views\List.php::sendEmail::19<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::preProcess::76<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::triggerPreProcess::223<br>
+C:\xampp\htdocs\ssms\index.php::process::20<br>
+Traced on 2025-09-29 00:37:29
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\include\utils\ListViewUtils.php::getInstance::777<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::listQueryNonAdminChange::3961<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::sGetSQLforReport::4039<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::GenerateReport::6415<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::generateHtmlReport::358<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::getEmailContent::204<br>
+C:\xampp\htdocs\ssms\modules\FleetPORequest\views\List.php::sendEmail::19<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::preProcess::76<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::triggerPreProcess::223<br>
+C:\xampp\htdocs\ssms\index.php::process::20<br>
+Traced on 2025-09-29 00:37:42
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\include\utils\ListViewUtils.php::getInstance::777<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::listQueryNonAdminChange::3961<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::sGetSQLforReport::4039<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::GenerateReport::6415<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::generateHtmlReport::358<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::getEmailContent::204<br>
+C:\xampp\htdocs\ssms\modules\FleetPORequest\views\List.php::sendEmail::19<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::preProcess::76<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::triggerPreProcess::223<br>
+C:\xampp\htdocs\ssms\index.php::process::20<br>
+Traced on 2025-09-29 00:38:11
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\include\utils\ListViewUtils.php::getInstance::777<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::listQueryNonAdminChange::3961<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::sGetSQLforReport::4039<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::GenerateReport::6415<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::generateHtmlReport::358<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::getEmailContent::204<br>
+C:\xampp\htdocs\ssms\modules\FleetPORequest\views\List.php::sendEmail::19<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::preProcess::76<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::triggerPreProcess::223<br>
+C:\xampp\htdocs\ssms\index.php::process::20<br>
+Traced on 2025-09-29 00:38:31
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\include\utils\ListViewUtils.php::getInstance::777<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::listQueryNonAdminChange::3961<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::sGetSQLforReport::4039<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::GenerateReport::6415<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::generateHtmlReport::358<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::getEmailContent::204<br>
+C:\xampp\htdocs\ssms\modules\FleetPORequest\views\List.php::sendEmail::19<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::preProcess::76<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::triggerPreProcess::223<br>
+C:\xampp\htdocs\ssms\index.php::process::20<br>
+Traced on 2025-09-29 00:43:17
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\include\utils\ListViewUtils.php::getInstance::777<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::listQueryNonAdminChange::3961<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::sGetSQLforReport::4039<br>
+C:\xampp\htdocs\ssms\modules\Reports\ReportRun.php::GenerateReport::6425<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::generateHtmlReport::358<br>
+C:\xampp\htdocs\ssms\modules\Reports\models\ScheduleReports.php::getEmailContent::204<br>
+C:\xampp\htdocs\ssms\modules\FleetPORequest\views\List.php::sendEmail::19<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::preProcess::76<br>
+C:\xampp\htdocs\ssms\includes\main\WebUI.php::triggerPreProcess::223<br>
+C:\xampp\htdocs\ssms\index.php::process::20<br>
+Traced on 2025-12-22 01:31:16
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\modules\Vtiger\models\Record.php::getInstance::305<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\apis\FetchRecordModel.php::getInstanceById::19<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::69<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::98<br>
+Traced on 2025-12-22 01:31:34
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\modules\Vtiger\models\Record.php::getInstance::305<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\apis\FetchRecordModel.php::getInstanceById::19<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::69<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::98<br>
+Traced on 2025-12-22 01:32:08
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\modules\Vtiger\models\Record.php::getInstance::305<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\apis\FetchRecordModel.php::getInstanceById::19<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::69<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::98<br>
+Traced on 2025-12-22 01:32:42
+FileAccessForInclusion - 
+C:\xampp\htdocs\ssms\include\utils\CommonUtils.php::checkFileAccessForInclusion::388<br>
+C:\xampp\htdocs\ssms\data\CRMEntity.php::checkFileAccessForInclusion::57<br>
+C:\xampp\htdocs\ssms\modules\Vtiger\models\Record.php::getInstance::305<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\apis\FetchRecordModel.php::getInstanceById::19<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::69<br>
+C:\xampp\htdocs\ssms\modules\CustomerPortal\api.php::process::98<br>

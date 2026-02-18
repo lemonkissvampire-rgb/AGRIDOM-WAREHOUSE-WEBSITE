@@ -1,0 +1,9 @@
+<?php
+
+
+//This is the access privilege file
+$is_admin=true;
+
+$user_info=array('user_name'=>'maflandez','is_admin'=>'on','user_password'=>'$2y$10$.8IgnVoyhMBF6aiMSDwQP.dQLh5DcJ8O.6p4YpKkeVKKlRpMWi9oa','confirm_password'=>'$2y$10$.8IgnVoyhMBF6aiMSDwQP.dQLh5DcJ8O.6p4YpKkeVKKlRpMWi9oa','first_name'=>'Mark','last_name'=>'Flandez','roleid'=>'H8','email1'=>'maflandez@sfgroupcompanies.com','status'=>'Active','activity_view'=>'Today','lead_view'=>'Today','hour_format'=>'24','end_hour'=>'','start_hour'=>'09:00','is_owner'=>'','title'=>'','phone_work'=>'','department'=>'','phone_mobile'=>'','reports_to_id'=>'','phone_other'=>'','email2'=>'','phone_fax'=>'','secondaryemail'=>'','phone_home'=>'','date_format'=>'dd-mm-yyyy','signature'=>'','description'=>'','address_street'=>'','address_city'=>'','address_state'=>'','address_postalcode'=>'','address_country'=>'','accesskey'=>'pVGzizo5xI5wbuz','time_zone'=>'Asia/Brunei','currency_id'=>'1','currency_grouping_pattern'=>'123,456,789','currency_decimal_separator'=>'.','currency_grouping_separator'=>',','currency_symbol_placement'=>'$1.0','imagename'=>'','internal_mailer'=>'0','theme'=>'softed','language'=>'en_us','reminder_interval'=>'','phone_crm_extension'=>'','no_of_currency_decimals'=>'2','truncate_trailing_zeros'=>'0','dayoftheweek'=>'Sunday','callduration'=>'5','othereventduration'=>'5','calendarsharedtype'=>'public','default_record_view'=>'Summary','leftpanelhide'=>'0','rowheight'=>'medium','defaulteventstatus'=>'Select an Option','defaultactivitytype'=>'Select an Option','hidecompletedevents'=>'0','defaultcalendarview'=>'ListView','defaultlandingpage'=>'Home','userlabel'=>'Mark Flandez','rpas_no'=>'','rpas_no_exp_date'=>'','assigned_ground_crew'=>'0','drivers_license_no'=>'','drivers_license_no_exp_date'=>'','not_system_user'=>'0','currency_name'=>'Philippines, Pesos','currency_code'=>'PHP','currency_symbol'=>'Php','conv_rate'=>'1.00000','record_id'=>'','id'=>'9');
+
+?>

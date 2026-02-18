@@ -1,0 +1,30 @@
+<?php
+/* Smarty version 3.1.39, created on 2023-08-03 07:15:20
+  from 'C:\xampp\htdocs\customerportal\layouts\default\templates\LoginFooter.tpl' */
+
+/* @var Smarty_Internal_Template $_smarty_tpl */
+if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
+  'version' => '3.1.39',
+  'unifunc' => 'content_64cb37e8086fb6_01421393',
+  'has_nocache_code' => false,
+  'file_dependency' => 
+  array (
+    '45fda5672d354728ddecff6d29751c37bd54455e' => 
+    array (
+      0 => 'C:\\xampp\\htdocs\\customerportal\\layouts\\default\\templates\\LoginFooter.tpl',
+      1 => 1691039718,
+      2 => 'file',
+    ),
+  ),
+  'includes' => 
+  array (
+  ),
+),false)) {
+function content_64cb37e8086fb6_01421393 (Smarty_Internal_Template $_smarty_tpl) {
+?><body style="background-image: url('layouts/default/resources/images/LoginBackground.jpg'); background-size: 1900px 1080px;">
+
+</div>
+</body>
+</html>
+<?php }
+}
