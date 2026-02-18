@@ -25,11 +25,11 @@ class Portal_Config_Data {
 	protected static $data = array(
 		//CRM URL without trialing/
 		//Example: http://yourdomain.com/crm
-		'crm.url' => 'http://192.168.50.71/ssms',
+		'crm.url' => 'http://192.168.50.41/main/warehouse',
 
 		//Portal URL without trialing/
 		//Example: http://yourdomain.com/portal
-		'portal.url' => 'http://192.168.50.71/customerportal',
+		'portal.url' => 'http://192.168.50.41/main/customerportal',
 
 		'crm.version' => '7.1.0', // Framework version for API
 		'language' => 'en_us', // Default Language for API. Note : Changing the language here will not change the default/login language for Portal user.
