@@ -677,10 +677,10 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 		if ($module == 'WorkOrder') {
 			$duration = vtlib_purify($_REQUEST['duration'.$i]);
 		}
-		$class = '';
+		$class = vtlib_purify($_REQUEST['class'.$i]);
 		$unit_of_measure = '';
+		
 		if ($module == 'PurchaseOrder' || $module == 'Invoice') {
-			$class = vtlib_purify($_REQUEST['class'.$i]);
 			$unit_of_measure = vtlib_purify($_REQUEST['unit_of_measure'.$i]);
 		}
 

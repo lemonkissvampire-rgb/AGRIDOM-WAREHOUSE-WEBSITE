@@ -20,9 +20,9 @@ class Products extends CRMEntity {
 	 */
 	var $customFieldTable = Array('vtiger_productcf','productid');
 
-	var $tab_name = Array('vtiger_crmentity','vtiger_products','vtiger_productcf', 'vtiger_products_locations_quantities');
+	var $tab_name = Array('vtiger_crmentity','vtiger_products','vtiger_productcf', 'vtiger_products_locations_quantities', 'vtiger_assetscfPartFrom');
 
-	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_products'=>'productid','vtiger_productcf'=>'productid','vtiger_seproductsrel'=>'productid','vtiger_producttaxrel'=>'productid', 'vtiger_products_locations_quantities'=>'productid');
+	var $tab_name_index = Array('vtiger_crmentity'=>'crmid','vtiger_products'=>'productid','vtiger_productcf'=>'productid','vtiger_seproductsrel'=>'productid','vtiger_producttaxrel'=>'productid', 'vtiger_products_locations_quantities'=>'productid', 'vtiger_assetscfPartFrom'=>'assetsid');
 
 
 

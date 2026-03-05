@@ -1,0 +1,934 @@
+body {
+  font-family: 'Inter', 'OpenSans-Regular', sans-serif;
+  font-size: 13.5px;
+  color: #1E293B;
+  background: #fff;
+}
+
+
+/* ── Navbar & Layout ───────────────────────────────────────── */
+.app-fixed-navbar {
+  background: #0F172A;
+  /* Deep Slate 900 */
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid #1E293B;
+}
+
+
+.main-container .module-nav {
+  width: 200px;
+  background: #0F172A;
+  /* Match navbar */
+  border-right: 1px solid #1E293B;
+}
+
+
+/* ── Panels & Cards ────────────────────────────────────────── */
+.panel,
+.blockContent,
+.detail-view-block-content,
+.dashboardWidget {
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  background: #fff;
+}
+
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn-primary {
+  background: #1E293B;
+  /* Solid Slate 800 */
+  color: #fff;
+  border: 1px solid #0F172A;
+  border-radius: 4px;
+  /* More professional, less pill-shaped */
+  padding: 6px 18px;
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background: #0F172A;
+  /* Darker interaction state */
+  border-color: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.addButton,
+.module-buttons {
+  border-radius: 4px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+
+/* ── Tables & Lists ────────────────────────────────────────── */
+.lvtCol {
+  background: #F1F5F9;
+  /* Slate 100 */
+  color: #334155;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  border-bottom: 2px solid #E2E8F0;
+  padding: 10px !important;
+}
+
+.listViewEntries td {
+  /* Neutral Color override handled below */
+  border-bottom: 1px solid #CBD5E1 !important;
+  /* Defining line between rows */
+  padding: 8px 10px !important;
+}
+
+.listViewEntries tr:hover td {
+  background: #F8FAFC;
+  /* Slate 50 */
+  color: #000;
+}
+
+.listViewEntries tr:nth-child(even) td {
+  background: #FCFCFD;
+  /* Very subtle alternate row */
+}
+
+
+input[type=text],
+input[type=email],
+input[type=password],
+select,
+textarea {
+  border-radius: 4px;
+  border: 1px solid #CBD5E1;
+  padding: 7px 10px;
+  color: #1E293B;
+  background: #fff;
+  height: 28.4px;
+  box-sizing: border-box;
+}
+
+::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1;
+}
+
+/* ── Input Groups (Date/Currency/Reference) ────────────────── */
+.input-group {
+  display: flex !important;
+  width: 100%;
+  align-items: stretch !important;
+  border-collapse: separate;
+}
+
+.input-group:not(.tableField) .form-control:not([type=checkbox]),
+.input-group:not(.tableField) input:not([type=checkbox]),
+.input-group:not(.tableField) .inputElement:not([type=checkbox]) {
+  flex: 1 1 auto !important;
+  width: 1% !important;
+  margin-bottom: 0 !important;
+  border-radius: 4px 0 0 4px !important;
+}
+
+.input-group .clearReferenceSelection {
+  width: 23px !important;
+}
+
+.input-group.tableField .input-group-addon {
+  height: 28.4px !important;
+}
+
+.input-group.tableField .input-group-addon.input-group-addon-right {
+  height: 30px !important;
+  width: 37px !important;
+}
+
+.input-group:not(.tableField) .input-group-addon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 12px !important;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1;
+  color: #475569;
+  text-align: center;
+  background-color: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-left: none;
+  border-radius: 0 4px 4px 0 !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  min-width: 38px;
+  height: auto !important;
+  /* Let it stretch */
+}
+
+/* Addon on the left side */
+.input-group .input-group-addon:first-child {
+  border-right: none;
+  border-left: 1px solid #CBD5E1;
+  border-radius: 4px 0 0 4px !important;
+}
+
+.input-group .input-group-addon:first-child+.form-control,
+.input-group .input-group-addon:first-child+input[type=text],
+.input-group .input-group-addon:first-child+.inputElement {
+  border-radius: 0 4px 4px 0 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #525252;
+  box-shadow: 0 0 0 3px rgba(82, 82, 82, .15);
+  outline: none;
+}
+
+
+.dashboardWidget {
+  /* Inherits panel styles above, checking explicit overrides */
+  border-top: 3px solid #334155;
+  /* Neutral slate accent instead of blue */
+}
+
+
+.label,
+.badge {
+  border-radius: 4px;
+  font-weight: 600;
+  padding: 3px 8px;
+  text-shadow: none;
+}
+
+
+.module-action-bar .module-action-content {
+  background: rgba(255, 255, 255, 0.95);
+  /* Removed backdrop-filter for faster paint/composite on lower-end devices */
+  border-bottom: 1px solid #E2E8F0;
+}
+
+/* ── Modals & Popups ───────────────────────────────────────── */
+.modal-content {
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14) !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  padding: 15px 20px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.modal-header .close {
+  color: #FFFFFF !important;
+  opacity: 0.8;
+  text-shadow: none;
+}
+
+.modal-header .close:hover {
+  opacity: 1;
+}
+
+.modal-header h4 {
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modal-body {
+  padding: 20px !important;
+  background: #FFFFFF;
+}
+
+.modal-footer {
+  background: #F8FAFC !important;
+  border-top: 1px solid #E2E8F0 !important;
+  padding: 15px 20px !important;
+}
+
+/* Quick Create Grid Alignment */
+.quickCreateContent .fieldLabel {
+  background: #F9FAFB !important;
+  text-align: right;
+  padding: 12px 15px !important;
+}
+
+.quickCreateContent .fieldValue {
+  padding: 8px 15px !important;
+}
+
+.quickCreateContent .table {
+  margin-bottom: 0 !important;
+}
+
+/* Reference Search Specifics */
+.popupEntriesDiv .listViewEntriesTable thead tr {
+  background: #F1F5F9 !important;
+}
+
+.popupEntriesDiv .listViewHeaders th {
+  border-bottom: 2px solid #E2E8F0 !important;
+  padding: 12px 10px !important;
+}
+
+.popupEntriesDiv .searchRow {
+  background: #F8FAFC !important;
+}
+
+.popupEntriesDiv .searchRow td {
+  padding: 10px !important;
+}
+
+.popupEntriesDiv .searchRow .btn-success {
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+
+
+/* ── Edit-view: block header ──────────────────────────────── */
+.fieldBlockHeader {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #FFFFFF !important;
+  /* White text */
+  background: #1E293B;
+  /* Deep Slate 800 (Dark background) */
+  padding: 10px 15px;
+  border-radius: 4px;
+  /* Rounded corners */
+  margin-bottom: 0;
+  border-left: 4px solid #000;
+  /* Distinct Black Accent */
+  border-bottom: none;
+  /* No bottom border needed with full fill */
+}
+
+
+/* ── Edit-view field labels ────────────────────────────────── */
+td.fieldLabel {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #475569 !important;
+  background: #F9FAFB;
+  border-right: 1px solid #E5E7EB;
+  padding: 8px 14px 8px 12px;
+  white-space: nowrap;
+  vertical-align: middle;
+  min-width: 130px;
+}
+
+td.fieldLabel .redColor {
+  color: #EF4444;
+}
+
+
+/* ── Edit-view input cells ────────────────────────────────── */
+td.fieldValue {
+  padding: 7px 12px;
+  vertical-align: middle;
+  background: #fff;
+}
+
+td.fieldValue input[type=text],
+td.fieldValue input[type=email],
+td.fieldValue select,
+td.fieldValue textarea {
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  opacity: 1;
+  border-radius: 5px;
+  color: #1E293B;
+  width: 100%;
+}
+
+td.fieldValue input:focus,
+td.fieldValue select:focus,
+td.fieldValue textarea:focus {
+  border-color: #525252;
+  box-shadow: 0 0 0 3px rgba(82, 82, 82, .15);
+  outline: none;
+}
+
+
+:root {
+  --transition-speed: .25s;
+}
+
+
+/* ── Detail View: Fix Label Readability ───────────────────── */
+/* Restore grid structure for distinguishability, but keep it clean */
+/* ── Detail View: Fix Label Readability ───────────────────── */
+/* Remove light blue background and apply standard grid style */
+.detailview-table td {
+  border-bottom: 1px solid #E2E8F0;
+  /* Restore row lines */
+}
+
+/* Detail View Labels */
+.detailview-table td.fieldLabel,
+.detailview-header-block td.fieldLabel {
+  background: #FFFFFF !important;
+  border-right: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: left;
+  padding: 8px 15px !important;
+  vertical-align: middle !important;
+}
+
+/* Summary View Specifics (No Grid, just clean text) */
+.summary-table td,
+.summaryView td {
+  border: none !important;
+  /* User requested NO borders for Key Fields */
+  padding: 5px 0;
+  /* Tighter padding for summary */
+}
+
+.summary-table .fieldLabel,
+.summaryView .fieldLabel {
+  background: transparent !important;
+  margin-right: 10px;
+  /* Spacing since no grid */
+  width: auto;
+  /* Let it flow */
+  vertical-align: top;
+}
+
+/* Unified Label Font Style (Detail View uses Uppercase Small) */
+.detailview-table td.fieldLabel .muted,
+.detailview-table td.fieldLabel,
+.detailview-header-block td.fieldLabel .muted,
+.detailview-header-block td.fieldLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  /* Semi-bold */
+  color: #1E293B !important;
+  /* Dark Slate 800 */
+  opacity: 1 !important;
+}
+
+/* Summary View Specific Label Style (Distinct & Stand Out) */
+.summary-table .fieldLabel label,
+.summaryView .fieldLabel label,
+.summary-table .fieldLabel,
+.summaryView .fieldLabel {
+  font-size: 12px !important;
+  /* Slightly larger */
+  text-transform: none !important;
+  /* Normal case for better reading flow */
+  font-weight: 700 !important;
+  /* Bold to stand out */
+  color: #1E293B !important;
+  /* Dark Slate 800 - Matches Value Color */
+  letter-spacing: normal !important;
+  opacity: 1 !important;
+}
+
+/* Ensure values match background but no border */
+.summaryView td.fieldValue,
+.summary-table td.fieldValue {
+  background: transparent !important;
+  border: none !important;
+  color: #1E293B !important;
+  /* Dark Slate 800 - Matches Label Color */
+}
+
+/* Fix generic buttons if they became transparent */
+.btn-default,
+input[type="button"],
+input[type="submit"] {
+  background-color: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+}
+
+/* ── Typography Contrast Fixes ────────────────────────────── */
+.muted,
+.pageNumbersText,
+.totalNumberOfRecords,
+.listview-pagenum span {
+  color: #1E293B !important;
+  /* Dark Slate 800 - Readable contrast */
+  opacity: 1 !important;
+}
+
+.totalNumberOfRecords i {
+  color: #64748B !important;
+}
+
+.listViewContentHeaderValues {
+  color: #334155 !important;
+  font-weight: 700 !important;
+}
+
+
+/* ── Sidebar: Active List Item ────────────────────────────── */
+.module-nav-list .active,
+.module-nav-list li.active>a,
+.lists-menu .listViewFilter.active,
+.lists-menu .listViewFilter.active>a {
+  background-color: #1E293B !important;
+  /* Dark Slate 800 */
+  color: #FFFFFF !important;
+  /* White text */
+  font-weight: 600;
+  border-radius: 4px;
+  /* Optional: Rounded corners for modern feel */
+}
+
+.module-nav-list li.active>a:hover,
+.lists-menu .listViewFilter.active>a:hover {
+  color: #FFFFFF !important;
+  background-color: #1E293B !important;
+}
+
+/* ── List View: Record Links ──────────────────────────────── */
+.listViewEntries td {
+  color: #1E293B !important;
+  /* Dark Slate 800 */
+}
+
+.listViewEntries a,
+.listViewEntries a:visited,
+.listViewEntries a:active {
+  color: #000000 !important;
+  /* Pure Black - Maximum contrast */
+  font-weight: 400;
+  /* Standard Weight (Not Bold) */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color .15s;
+}
+
+.listViewEntries a:hover {
+  color: #000000 !important;
+  text-decoration-color: #000000;
+  opacity: 1;
+  /* Ensure full visibility */
+}
+
+/* ── Related List Icons: Wrapping & Layout ────────────────── */
+.related-tabs {
+  margin-bottom: 20px;
+  overflow: visible !important;
+}
+
+.related-tabs .navbar {
+  border: none !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+.related-tabs .navbar-collapse {
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Base list style for both columns */
+.related-tabs ul.nav-tabs {
+  border-bottom: 1px solid #E2E8F0;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  /* Required for flex: 1 on children */
+}
+
+
+/* Left Column: Main Tabs */
+.related-tabs .main-tabs {
+  border-bottom-color: #E2E8F0 !important;
+}
+
+/* Right Column: Icons */
+.related-tabs .related-icons {
+  border-bottom-color: #E2E8F0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  /* Allow icons to wrap strictly in their col */
+}
+
+/* Make primary tabs (Summary, Detail, Updates) even and equal width */
+.related-tabs .main-tabs .tab-item {
+  flex: 1 !important;
+}
+
+.related-tabs .main-tabs .tab-item a {
+  padding: 10px 5px !important;
+  /* Reduced padding to fit 3 tabs in col-lg-2 */
+}
+
+.related-tabs .tab-item a {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding: 10px 15px !important;
+  height: 100% !important;
+  border-bottom: 2px solid transparent !important;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+
+.related-tabs .tab-label {
+  text-align: center;
+  width: 100%;
+}
+
+.related-tabs .tab-item.active a {
+  font-weight: 700 !important;
+}
+
+
+/* ── Fuel PO Request Modal ───────────────────────────────── */
+.fuel-po-modal {
+  display: flex;
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  /* Removed backdrop-filter for better runtime performance */
+}
+
+.fuel-po-modal-content {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+  width: 450px;
+  max-width: 95%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+}
+
+/* Ensure forms inside the modal content take up space and allow body scrolling */
+.fuel-po-modal-content form {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+
+.fuel-po-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F8FAFC;
+}
+
+.fuel-po-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.fuel-po-close {
+  color: #64748B;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.fuel-po-close:hover {
+  color: #0F172A;
+}
+
+.fuel-po-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.fuel-po-field-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding-bottom: 20px !important;
+  margin-bottom: 0 !important;
+  clear: both !important;
+}
+
+.fuel-po-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 !important;
+  text-align: left;
+}
+
+.fuel-po-input-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0 !important;
+}
+
+
+.fuel-po-body .inputElement,
+.fuel-po-body .select2-container,
+.fuel-po-body input[type="text"] {
+  width: 100% !important;
+}
+
+.fuel-po-footer {
+  padding: 24px;
+  border-top: 1px solid #E2E8F0;
+  text-align: center;
+  background: #F8FAFC;
+}
+
+.fuel-po-save {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0F172A !important;
+  padding: 14px 32px !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  outline: none !important;
+}
+
+.fuel-po-save:hover {
+  background-color: #1E293B !important;
+  border-color: #1E293B !important;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.16) !important;
+  transform: translateY(-2px) !important;
+}
+
+.fuel-po-save:active {
+  transform: translateY(0) scale(0.98) !important;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+.fuel-po-body .input-group {
+  display: flex !important;
+  width: 100% !important;
+  align-items: stretch !important;
+  margin-bottom: 0 !important;
+  /* Spacing handled by row */
+}
+
+.fuel-po-body .input-group .inputElement,
+.fuel-po-body .input-group input[type="text"] {
+  border-radius: 4px 0 0 4px !important;
+}
+
+.fuel-po-body .input-group .input-group-addon {
+  border-radius: 0 4px 4px 0 !important;
+}
+
+
+
+/* ── File Upload Styling ──────────────────────────────────── */
+.fuel-po-body .fileUploadContainer {
+  margin-top: 8px;
+}
+
+.fuel-po-body .fileUploadBtn {
+  position: relative;
+  overflow: hidden;
+  border: 1px dashed #CBD5E1 !important;
+  background-color: #F8FAFC !important;
+  color: #64748B !important;
+  padding: 10px 16px !important;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px !important;
+}
+
+.fuel-po-body .fileUploadBtn:hover {
+  background-color: #F1F5F9 !important;
+  border-color: #94A3B8 !important;
+  color: #1E293B !important;
+}
+
+.fuel-po-body .fileUploadBtn input[type="file"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 100%;
+  min-height: 100%;
+  font-size: 100px;
+  text-align: right;
+  filter: alpha(opacity=0);
+  opacity: 0;
+  outline: none;
+  cursor: inherit;
+  display: block;
+}
+
+.fuel-po-body .uploadedFileDetails {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+
+.fuel-po-body .uploadedFileName {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1E293B;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.fuel-po-body .uploadedFileSize {
+  font-size: 14px;
+  color: #64748B;
+  background: #E2E8F0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ── Record View: Field Units (Detail/Summary/Edit) ───────── */
+.fieldLabel,
+.fieldLabel .muted,
+.summaryViewEntries .muted,
+.fieldBlockContainer .fieldLabel {
+  font-size: 13px !important;
+  color: #1E293B !important;
+  /* Slate-800 - High-contrast content */
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  padding-bottom: 0px !important;
+  /* Tighten blend with value/input */
+  vertical-align: middle !important;
+}
+
+/* Values and Edit Inputs */
+.fieldValue,
+.summaryViewEntries .fieldValue,
+.inputElement,
+.select2-container .select2-selection,
+.select2-container .select2-selection__rendered {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #0F172A !important;
+  /* Slate-900 - High-contrast content */
+}
+
+.fieldValue,
+.summaryViewEntries .fieldValue {
+  padding-bottom: 8px !important;
+  padding-top: 8px !important;
+  vertical-align: middle !important;
+}
+
+/* Tighten Edit View Gaps */
+.fieldBlockContainer td.fieldLabel {
+  padding-bottom: 4px !important;
+}
+
+.fieldBlockContainer td.fieldLabel,
+.fieldBlockContainer td.fieldValue {
+  vertical-align: top !important;
+}
+
+.fieldBlockContainer .inputElement,
+.fieldBlockContainer .select2-container {
+  margin-bottom: 8px !important;
+}
+
+/* ── Ajax Inline Edit Refinements ────────────────────────── */
+.input-save-wrap {
+  display: flex !important;
+  align-items: stretch;
+  gap: 4px;
+  margin-left: 6px !important;
+}
+
+.inlineAjaxSave,
+.inlineAjaxCancel {
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease !important;
+  border: 1px solid transparent !important;
+  padding: 0 !important;
+}
+
+.inlineAjaxSave {
+  background-color: #10B981 !important;
+  /* Emerald-500 */
+  color: #FFFFFF !important;
+}
+
+.inlineAjaxSave:hover {
+  background-color: #059669 !important;
+  /* Emerald-600 */
+  transform: translateY(-1px);
+}
+
+/* Performance guard for users/devices that prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.inlineAjaxCancel {
+  background-color: #F1F5F9 !important;
+  /* Slate-100 */
+  color: #64748B !important;
+  /* Slate-500 */
+  border-color: #E2E8F0 !important;
+  /* Slate-200 */
+}
+
+.inlineAjaxCancel:hover {
+  background-color: #FEE2E2 !important;
+  /* Red-100 */
+  color: #DC2626 !important;
+  /* Red-600 */
+  border-color: #FECACA !important;
+  /* Red-200 */
+}

@@ -18,6 +18,10 @@ class CashAdvance_Record_Model extends Vtiger_Record_Model {
 		return "index.php?module=".$this->getModuleName()."&action=ExportPDF&record=".$this->getId();
 	}
 
+	public function getConvertToLiquidationUrl() {
+		return "index.php?module=".$this->getModuleName()."&action=ConvertToLiquidation&record=".$this->getId();
+	}
+
 	/**
 	 * Function to get this record and details as PDF
 	 */
@@ -130,43 +134,5 @@ class CashAdvance_Record_Model extends Vtiger_Record_Model {
 			}
 		}
 		return $matchingRecords;
-	}
-
-	public static function getInstanceFromRepairReceivingReport($parentRecordModel) {
-		$recordModel = Vtiger_Record_Model::getCleanInstance('FleetPORequest');
-		$fieldMappingList = FleetPORequest_Record_Model::getRepairReceivingReportToFleetPORequestMappingFields();
-
-		foreach ($fieldMappingList as $fieldMapping) {
-			$repairreceivingreportField = $fieldMapping['repairreceivingreportField'];
-			$FleetPORequestField = $fieldMapping['FleetPORequestField'];
-			if ($repairreceivingreportField == 'asset_repairs') {
-				$FleetPORequestData[$FleetPORequestField] = $parentRecordModel->get($repairreceivingreportField) . "\n\n" . $parentRecordModel->get('description');
-			}
-			else if (!empty ($repairreceivingreportField)) {
-				$FleetPORequestData[$FleetPORequestField] = $parentRecordModel->get($repairreceivingreportField);
-			} 
-			else {
-				$FleetPORequestData[$FleetPORequestField] = $fieldMapping['defaultValue'];
-			}
-		}
-
-		$currentDate = date("Y-m-d");
-		$FleetPORequestData['date_started'] = $currentDate;
-
-		$recordModel->setData($FleetPORequestData);
-
-		return $recordModel;
-	}
-
-	public static function getRepairReceivingReportToFleetPORequestMappingFields() {
-		return array(
-				array('repairreceivingreportField'=>'asset_name', 'FleetPORequestField'=>'vehicle_name', 'defaultValue'=>''),
-				array('repairreceivingreportField'=>'asset_number', 'FleetPORequestField'=>'plate_no', 'defaultValue'=>''),
-				array('repairreceivingreportField'=>'asset_assigned_to_name', 'FleetPORequestField'=>'driverid', 'defaultValue'=>''),
-				array('repairreceivingreportField'=>'', 'FleetPORequestField'=>'FleetPORequeststatuses', 'defaultValue'=>'Created'),
-				array('repairreceivingreportField'=>'repairreceivingreportpriority', 'FleetPORequestField'=>'FleetPORequestpriorities', 'defaultValue'=>''),
-				array('repairreceivingreportField'=>'assigned_user_id', 'FleetPORequestField'=>'assigned_user_id', 'defaultValue'=>''),
-				array('repairreceivingreportField'=>'asset_repairs', 'FleetPORequestField'=>'description', 'defaultValue'=>'')
-		);
 	}
 }

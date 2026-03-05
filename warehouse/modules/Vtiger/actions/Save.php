@@ -179,6 +179,11 @@ class Vtiger_Save_Action extends Vtiger_Action_Controller {
 				$recordModel->transferStocks();
 			}
 		}
+		else if ($request->get('module') == 'Liquidation') {
+			if ($request->get('action') == 'Save') {
+				$recordModel->saveLiquidationInvoices($request);
+			}
+		}
 
 		if($request->get('relationOperation')) {
 			$parentModuleName = $request->get('sourceModule');

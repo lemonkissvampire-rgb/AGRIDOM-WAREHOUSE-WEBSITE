@@ -540,7 +540,7 @@ class Vtiger_Field_Model extends Vtiger_Field {
 		}
 
 		if ($_GET['module'] == 'Invoice') {
-			$notAjaxEditableFields = ['hitpay_paid', 'hitpay_verified'];
+			$notAjaxEditableFields = ['hitpay_paid', 'hitpay_verified', 'hitpay_invalid'];
 			if (in_array($this->get('name'), $notAjaxEditableFields)) {
 				return false;
 			}
@@ -555,6 +555,13 @@ class Vtiger_Field_Model extends Vtiger_Field {
 
 		if ($_GET['module'] == 'StockTransfer') {
 			$notAjaxEditableFields = ['stock_transfer_type', 'is_transferred'];
+			if (in_array($this->get('name'), $notAjaxEditableFields)) {
+				return false;
+			}
+		}
+
+		if ($_GET['module'] == 'Products') {
+			$notAjaxEditableFields = ['cf_955'];
 			if (in_array($this->get('name'), $notAjaxEditableFields)) {
 				return false;
 			}
@@ -612,7 +619,7 @@ class Vtiger_Field_Model extends Vtiger_Field {
 		}
 
 		if ($_GET['module'] == 'Invoice') {
-			$notAjaxEditableFields = ['hitpay_paid', 'hitpay_verified', 'invoicestatus'];
+			$notAjaxEditableFields = ['hitpay_paid', 'hitpay_verified', 'hitpay_invalid', 'invoicestatus'];
 			if (in_array($this->name, $notAjaxEditableFields)) {
 				return false;
 			}
@@ -646,7 +653,16 @@ class Vtiger_Field_Model extends Vtiger_Field {
 			}
 		}
 
-		if(!$this->isEditable() || in_array($this->get('uitype'), $ajaxRestrictedFields) || ($_GET['module'] == 'RepairReceivingReport' && $this->get('uitype') == 103)) {
+        if ($_GET['module'] == 'Liquidation') {
+            $notAjaxEditableFields = ['prepared_by_name', 'reviewed_by_name', 'recommending_by_name',
+                'prepared_by_approved_date', 'reviewed_by_approved_date', 'recommending_by_approved_date'];
+            if (in_array($this->name, $notAjaxEditableFields)) {
+                return false;
+            }
+        }
+
+
+        if(!$this->isEditable() || in_array($this->get('uitype'), $ajaxRestrictedFields) || ($_GET['module'] == 'RepairReceivingReport' && $this->get('uitype') == 103)) {
 			return false;
 		}
 		return true;

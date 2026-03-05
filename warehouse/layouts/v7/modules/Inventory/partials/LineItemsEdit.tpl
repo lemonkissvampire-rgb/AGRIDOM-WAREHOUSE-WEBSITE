@@ -165,11 +165,9 @@
 								<span class="redColor">*</span><strong>{vtranslate({$LINEITEM_FIELDS['productid']->get('label')},$MODULE)}</strong>
 							</td>
 						{/if}
-						{if $MODULE eq 'PurchaseOrder' || $MODULE eq 'Invoice'}
-							<td>
-								<strong>Class</strong>
-							</td>
-						{/if}
+						<td>
+							<strong>Class</strong>
+						</td>
 						<td>
 							{if $MODULE eq 'WorkOrder'}
 								<strong>Quantity / Hectares</strong>
@@ -528,9 +526,9 @@
 						<td>
 							{if $MODULE eq 'Invoice'}
 								<span class="pull-right"><input id="received" name="received" type="text" class="lineItemInputBox form-control" value="{if $RECORD->getDisplayValue('received') && !($IS_DUPLICATE)}{$RECORD->getDisplayValue('received')}{else}0{/if}"></span>
-								{else}
+							{else}
 								<span class="pull-right"><input id="paid" name="paid" type="text" class="lineItemInputBox" value="{if $RECORD->getDisplayValue('paid') && !($IS_DUPLICATE)}{$RECORD->getDisplayValue('paid')}{else}0{/if}"></span>
-								{/if}
+							{/if}
 						</td>
 					</tr>
 					<tr valign="top">

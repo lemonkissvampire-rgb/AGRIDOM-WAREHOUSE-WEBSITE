@@ -30,6 +30,8 @@
 		{assign var=FIELD_VALUE value=''}
 	{else if $MODULE eq 'CashAdvance' && $FIELD_VALUE eq '' && ($FIELD_MODEL->get('name') eq 'requestor_name' || $FIELD_MODEL->get('name') eq 'supervisor_name' || $FIELD_MODEL->get('name') eq 'manager_name')}
 		{assign var=FIELD_VALUE value=''}
+	{else if $MODULE eq 'Liquidation' && $FIELD_VALUE eq '' && ($FIELD_MODEL->get('name') eq 'prepared_by_name' || $FIELD_MODEL->get('name') eq 'reviewed_by_name' || $FIELD_MODEL->get('name') eq 'recommending_by_name')}
+		{assign var=FIELD_VALUE value=''}
 	{else if $FIELD_VALUE eq ''}
 		{assign var=FIELD_VALUE value=$CURRENT_USER_ID}
 	{/if}
@@ -48,6 +50,7 @@
 		{if $MODULE eq 'AssetAccountability' && ($FIELD_MODEL->get('name') neq 'issued_by_employee_name' && $FIELD_MODEL->get('name') neq 'approved_by')} <option value="0">No Assignee</option> {/if}
 		{if $MODULE eq 'PurchaseOrder' && ($FIELD_MODEL->get('name') eq 'reviewed_by')} <option value="0">No Assignee</option> {/if}
 		{if $MODULE eq 'CashAdvance' && ($FIELD_MODEL->get('name') eq 'requestor_name' || $FIELD_MODEL->get('name') eq 'supervisor_name' || $FIELD_MODEL->get('name') eq 'manager_name')} <option value="0">No Assignee</option> {/if}
+		{if $MODULE eq 'Liquidation' && ($FIELD_MODEL->get('name') eq 'prepared_by_name' || $FIELD_MODEL->get('name') eq 'reviewed_by_name' || $FIELD_MODEL->get('name') eq 'recommending_by_name')} <option value="0">No Assignee</option> {/if}
 		{if $FIELD_MODEL->isCustomField() || $VIEW_SOURCE eq 'MASSEDIT' || $MODULE eq 'Invoice'} <option value="">{vtranslate('LBL_SELECT_OPTION','Vtiger')}</option> {/if}
 		<optgroup label="{vtranslate('LBL_USERS')}">
 			{foreach key=OWNER_ID item=OWNER_NAME from=$ALL_ACTIVEUSER_LIST}

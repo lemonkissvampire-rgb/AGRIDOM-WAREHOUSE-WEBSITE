@@ -751,77 +751,51 @@ Vtiger_Edit_Js("FleetPORequest_Edit_Js", {
 	},
 
 	registerDefaultDisableFields: function () {
-		$("input[name='invoice_date']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		var readOnlyFieldStyle = {
+			'background-color': '#f8f9fa',
+			'color': '#495057',
+			'cursor': 'not-allowed',
+			'border': '1px solid #ced4da',
+			'box-shadow': 'inset 0 1px 1px rgba(0, 0, 0, 0.03)'
+		};
 
-		$("input[name='invoice_no']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		var applyReadOnlyField = function (selector) {
+			var $field = $(selector);
+			if ($field.length === 0) {
+				return;
+			}
 
-		$("input[name='item_actual_quantity']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+			$field.css(readOnlyFieldStyle)
+				.prop('readonly', true)
+				.prop('disabled', false)
+				.attr('aria-readonly', 'true')
+				.off('focus click keydown mousedown');
 
-		$("input[name='item_unit_price']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+			if ($field.is('input') && $field.hasClass('hasDatepicker')) {
+				$field.datepicker('destroy');
+			}
 
-		$("input[name='item_amount']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+			var $select2Choice = $field.prev('.select2-container').find('.select2-choice');
+			if ($select2Choice.length) {
+				$select2Choice.css(readOnlyFieldStyle);
+				$select2Choice.find('.select2-arrow').css({
+					'background': '#f1f3f5',
+					'border-left': '1px solid #ced4da'
+				});
+				$select2Choice.find('.select2-chosen').css({
+					'color': '#495057'
+				});
+			}
+		};
 
-		$("input[name='actual_odometer']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		[
+			"input[name='invoice_date']",
+			"input[name='invoice_no']",
+			"input[name='item_actual_quantity']",
+			"input[name='item_unit_price']",
+			"input[name='item_amount']",
+			"input[name='actual_odometer']"
+		].forEach(applyReadOnlyField);
 	},
 
 	registerDefaultFieldEvents: function () {

@@ -583,6 +583,8 @@ class EnhancedQueryGenerator extends QueryGenerator {
 						"INNER JOIN vtiger_freetags ON $tableName.tag_id = vtiger_freetags.id ";
 			} elseif ($tableName == 'vtiger_role') {
 				$sql .= " $tableJoinMapping[$tableName] $tableName ON vtiger_role.roleid = vtiger_user2role.roleid";
+			} elseif ($tableName == 'vtiger_assetscfPartFrom') {
+				$sql .= " LEFT JOIN vtiger_assetscf as $tableName ON vtiger_products.part_from = vtiger_assetscfPartFrom.assetsid";
 			} else {
 				$tableCondition = $tableName.'.'.$moduleTableIndexList[$tableName];
 				if (Vtiger_Functions::isUserSpecificFieldTable($tableName, $this->getModule())) {

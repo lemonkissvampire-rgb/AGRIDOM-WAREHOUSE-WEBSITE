@@ -29,6 +29,8 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 		$classList = [];
 		$unitOfMeasureList = [];
 
+		$productSerialNumberList = [];
+
 		foreach($idList as $id) {
 			$recordModel = Vtiger_Record_Model::getInstanceById($id);
 			$taxes = $recordModel->getTaxes();
@@ -59,10 +61,14 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 			if ($recordModel->getModuleName() == 'Products') {
 				$classList[$id] = $recordModel->get('productcategory') ? $recordModel->get('productcategory') : '';
 				$unitOfMeasureList[$id] = $recordModel->get('usageunit') ? $recordModel->get('usageunit') : '';
+
+				$productSerialNumberList[$id] = $recordModel->get('productcode') ? $recordModel->get('productcode') : '';
 			}
 			else if ($recordModel->getModuleName() == 'Services') {
 				$classList[$id] = $recordModel->get('servicecategory') ? $recordModel->get('servicecategory') : '';
 				$unitOfMeasureList[$id] = $recordModel->get('service_usageunit') ? $recordModel->get('service_usageunit') : '';
+
+				$productSerialNumberList[$id] = $recordModel->get('cf_861') ? $recordModel->get('cf_861') : '';
 			}
 		}
 
@@ -87,7 +93,8 @@ class PurchaseOrder_GetTaxes_Action extends Inventory_GetTaxes_Action {
 								'quantityInStock'		=> $quantitiesList[$id],
 								'class'					=> $classList[$id],
 								'unit_of_measure'		=> $unitOfMeasureList[$id],
-								'imageSource'			=> $imageSourcesList[$id]
+								'imageSource'			=> $imageSourcesList[$id],
+								'productSerialNumber'	=> $productSerialNumberList[$id]
 					);
 
 			$info[] = array($id => $resultData);

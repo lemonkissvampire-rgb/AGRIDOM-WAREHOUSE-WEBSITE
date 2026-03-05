@@ -32,7 +32,7 @@
 		}
 		input {
 			font-size: 16px;
-			padding: 10px 10px 10px 0px;
+			padding: 10px 10px 10px 10px;
 			-webkit-appearance: none;
 			display: block;
 			color: #636363;
@@ -49,14 +49,15 @@
 			font-weight: normal;
 			position: absolute;
 			pointer-events: none;
-			left: 0px;
-			top: 10px;
+			left: 10px;
+			top: 50%;
+			transform: translateY(-50%);
 			transition: all 0.2s ease;
 		}
 		input:focus ~ label, input.used ~ label {
 			top: -20px;
-			transform: scale(.75);
-			left: -12px;
+			transform: translateY(0) scale(.75);
+			left: -5px;
 			font-size: 18px;
 		}
 		input:focus ~ .bar:before, input:focus ~ .bar:after {
@@ -221,12 +222,12 @@
 						<input type="hidden" name="module" value="Users"/>
 						<input type="hidden" name="action" value="Login"/>
 						<div class="group">
-							<input id="username" type="text" name="username" placeholder="Username">
+							<input id="username" type="text" name="username" placeholder="">
 							<span class="bar"></span>
 							<label>Username</label>
 						</div>
 						<div class="group">
-							<input id="password" type="password" name="password" placeholder="Password">
+							<input id="password" type="password" name="password" placeholder="">
 							<span class="bar"></span>
 							<label>Password</label>
 						</div>

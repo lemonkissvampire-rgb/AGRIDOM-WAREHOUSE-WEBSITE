@@ -135,34 +135,32 @@
 		</td>
 	{/if}
 
-	{if $MODULE eq 'PurchaseOrder' || $MODULE eq 'Invoice'}
-		<td>
-			{assign var="MODULE_MODEL" value=Vtiger_Module_Model::getInstance('PurchaseOrder')}
-			{assign var="FIELD_MODEL" value=$MODULE_MODEL->getField('productsclass')}
-			{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
-			{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
-			{assign var=PICKLIST_VALUES value=$FIELD_INFO['editablepicklistvalues']}
-			{assign var=PICKLIST_COLORS value=$FIELD_INFO['picklistColors']}
-			<select style="width:150px" id="{$class}" name="{$class}" type="picklist" class="class smallInputBox inputElement select2 row">
-				<option value="">{vtranslate('LBL_SELECT_OPTION','Vtiger')}</option>
-				{assign var=hasMatch value=false}
-				{foreach item=PICKLIST_VALUE key=PICKLIST_NAME from=$PICKLIST_VALUES}
-					{assign var=CLASS_NAME value="picklistColor_{$FIELD_MODEL->getFieldName()}_{$PICKLIST_NAME|replace:' ':'_'}"}
-					{if $data.$class|trim == $PICKLIST_NAME}
-						{assign var=hasMatch value=true}
-						<option value="{Vtiger_Util_Helper::toSafeHTML($PICKLIST_NAME)}" class="{$CLASS_NAME}" selected>{$PICKLIST_VALUE}</option>
-					{else}
-						<option value="{Vtiger_Util_Helper::toSafeHTML($PICKLIST_NAME)}" class="{$CLASS_NAME}">{$PICKLIST_VALUE}</option>
-					{/if}
-				{/foreach}
-
-				{if !$hasMatch && $data.$class}
-					{assign var=SAFE_VALUE value=Vtiger_Util_Helper::toSafeHTML($data.$class)}
-					<option value="{$SAFE_VALUE}" selected>{$data.$class}</option>
+	<td>
+		{assign var="MODULE_MODEL" value=Vtiger_Module_Model::getInstance('PurchaseOrder')}
+		{assign var="FIELD_MODEL" value=$MODULE_MODEL->getField('productsclass')}
+		{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
+		{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
+		{assign var=PICKLIST_VALUES value=$FIELD_INFO['editablepicklistvalues']}
+		{assign var=PICKLIST_COLORS value=$FIELD_INFO['picklistColors']}
+		<select style="width:150px" id="{$class}" name="{$class}" type="picklist" class="class smallInputBox inputElement select2 row">
+			<option value="">{vtranslate('LBL_SELECT_OPTION','Vtiger')}</option>
+			{assign var=hasMatch value=false}
+			{foreach item=PICKLIST_VALUE key=PICKLIST_NAME from=$PICKLIST_VALUES}
+				{assign var=CLASS_NAME value="picklistColor_{$FIELD_MODEL->getFieldName()}_{$PICKLIST_NAME|replace:' ':'_'}"}
+				{if $data.$class|trim == $PICKLIST_NAME}
+					{assign var=hasMatch value=true}
+					<option value="{Vtiger_Util_Helper::toSafeHTML($PICKLIST_NAME)}" class="{$CLASS_NAME}" selected>{$PICKLIST_VALUE}</option>
+				{else}
+					<option value="{Vtiger_Util_Helper::toSafeHTML($PICKLIST_NAME)}" class="{$CLASS_NAME}">{$PICKLIST_VALUE}</option>
 				{/if}
-			</select>
-		</td>
-	{/if}
+			{/foreach}
+
+			{if !$hasMatch && $data.$class}
+				{assign var=SAFE_VALUE value=Vtiger_Util_Helper::toSafeHTML($data.$class)}
+				<option value="{$SAFE_VALUE}" selected>{$data.$class}</option>
+			{/if}
+		</select>
+	</td>
 
 	<td>
 		<input id="{$qty}" name="{$qty}" type="text" class="qty smallInputBox inputElement"

@@ -619,6 +619,18 @@ class Vtiger_Deprecated {
 				$res = $adb->pquery("SELECT assetaccountability_no FROM vtiger_assetaccountability WHERE assetaccountabilityid = ?", array($recordId));
 				$moduleSeqNo = $adb->query_result($res, 0, 'assetaccountability_no');
 				break;
+            case "DroneLicenseRenewal":
+                $res = $adb->pquery("SELECT dronelicenserenewal_no FROM vtiger_dronelicenserenewal WHERE dronelicenserenewalid = ?", array($recordId));
+                $moduleSeqNo = $adb->query_result($res, 0, 'dronelicenserenewal_no');
+                break;
+            case "CashAdvance":
+                $res = $adb->pquery("SELECT cashadvance_no FROM vtiger_cashadvance WHERE cashadvanceid = ?", array($recordId));
+                $moduleSeqNo = $adb->query_result($res, 0, 'cashadvance_no');
+                break;
+            case "Liquidation":
+                $res = $adb->pquery("SELECT liquidation_no FROM vtiger_liquidation WHERE liquidationid = ?", array($recordId));
+                $moduleSeqNo = $adb->query_result($res, 0, 'liquidation_no');
+                break;
 		}
 		return $moduleSeqNo;
 	}

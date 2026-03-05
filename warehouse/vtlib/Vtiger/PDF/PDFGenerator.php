@@ -157,7 +157,7 @@ class Vtiger_PDF_Generator {
 		}
 
 		$totalHeightHeader = $this->headerViewer->totalHeightHeader;
-		if ($module == 'ServiceContracts' || $module == 'CashAdvance') {
+		if ($module == 'ServiceContracts' || $module == 'CashAdvance' || $module == 'Liquidation') {
 			$this->totalHeight = $this->totalHeight - 5;
 			$this->totalHeightBeforePageNo = $this->totalHeightBeforePageNo - 8;
 		}

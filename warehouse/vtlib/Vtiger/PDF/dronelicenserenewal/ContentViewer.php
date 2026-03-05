@@ -367,8 +367,13 @@ class Vtiger_PDF_DroneLicenseRenewalContentViewer extends Vtiger_PDF_ContentView
 			$pdf->Text(90, 121.2, '✓');
 		}
 
-		// Output
-		$pdf->Output('generated.pdf', 'D');
+        $res = $adb->pquery("SELECT dronelicenserenewal_no FROM vtiger_dronelicenserenewal WHERE dronelicenserenewalid = ?", array($record));
+        $moduleSeqNo = $adb->query_result($res, 0, 'dronelicenserenewal_no');
+
+        $fileName = 'DroneLicenseRenewal_' . $moduleSeqNo . '.pdf';
+
+        // Output
+		$pdf->Output($fileName, 'D');
 	}
 
 	function displayLastPage($parent) {

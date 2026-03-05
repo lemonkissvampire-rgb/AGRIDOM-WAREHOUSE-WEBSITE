@@ -48,12 +48,12 @@ class Vtiger_PDF_CashAdvanceHeaderViewer extends Vtiger_PDF_HeaderViewer {
 			$pdf->SetFont('freeserif', 'B');
 			$contentHeight = $pdf->GetStringHeight( $modelColumn0['summary'], $headerColumnWidth);
 			$pdf->MultiCell($headerColumnWidth, $contentHeight, $modelColumn0['summary'], 0, 'L', 0, 1, 
-				$headerFrame->x + 57, $headerFrame->y);
+				$headerFrame->x + 10 + 57, $headerFrame->y);
 			
 			$pdf->SetFont('freeserif', '');
 			$contentHeight = $pdf->GetStringHeight( $modelColumn0['content'], $headerColumnWidth);			
 			$pdf->MultiCell($headerColumnWidth, $contentHeight, $modelColumn0['content'], 0, 'L', 0, 1, 
-				$headerFrame->x + 57, $headerFrame->y + 5);
+				$headerFrame->x + 10 + 57, $headerFrame->y + 5);
 
 			$parent->headerViewer->totalHeightHeader = $pdf->GetY();
 

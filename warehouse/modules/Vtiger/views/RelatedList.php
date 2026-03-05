@@ -328,7 +328,9 @@ class Vtiger_RelatedList_View extends Vtiger_Index_View {
 		|| ($moduleName == 'FleetPORequest' && $relatedModuleName == 'FleetManagement')
 		|| ($moduleName == 'FleetManagement' && $relatedModuleName == 'FleetPORequest')
 		|| ($moduleName == 'Assets' && $relatedModuleName == 'AssetAccountability')
-		|| ($moduleName == 'StockTransfer' && $relatedModuleName == 'Assets')) {
+		|| ($moduleName == 'StockTransfer' && $relatedModuleName == 'Assets')
+		|| ($moduleName == 'CashAdvance' && $relatedModuleName == 'Liquidation')
+		|| ($moduleName == 'Liquidation' && $relatedModuleName == 'CashAdvance')) {
 			$viewer->assign('IS_DELETABLE', false);
 		}
 

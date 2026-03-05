@@ -182,24 +182,6 @@ class Vtiger_Module_Model extends Vtiger_Module {
 			if($recordModel->get('transferRecordIDs'))
 				$focus->transferRelatedRecords($moduleName, $recordModel->get('transferRecordIDs'), $recordModel->getId());
 		}
-
-		global $adb;
-
-		if ($moduleName == 'PurchaseOrder') {
-			$sql = "UPDATE vtiger_fleetporequest
-					SET has_purchase_order = '0'
-					WHERE fleetporequestid IN (
-					SELECT crmid
-					FROM vtiger_crmentityrel
-					WHERE module = 'FleetPORequest' 
-						AND relmodule = 'PurchaseOrder'
-						AND relcrmid = ?
-					GROUP BY crmid
-					HAVING COUNT(relcrmid) < 2
-					)";
-			$params = array($recordModel->getId());
-			$adb->pquery($sql, $params);
-		}
 	}
 
 	/**

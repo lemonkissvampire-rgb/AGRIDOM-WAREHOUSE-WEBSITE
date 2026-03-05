@@ -85,6 +85,7 @@ $languageStrings = array(
 	'LBL_SUPPORT' => 'SUPPORT',
 	'LBL_FLEET' => 'FLEET MANAGEMENT',
 	'LBL_INVENTORY' => 'SUPPLY MANAGEMENT',
+	'LBL_FINANCE' => 'FINANCE',
 	'LBL_ANALYTICS' => 'ANALYTICS',
 	'SigatokaAssessment' => 'Sigatoka Assessment',
 	'OperationsAnalytics' => 'Operations Analytics',

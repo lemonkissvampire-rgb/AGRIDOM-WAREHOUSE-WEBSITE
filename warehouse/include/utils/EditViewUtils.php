@@ -112,7 +112,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		$query="SELECT
 					case when vtiger_products.productid != '' then vtiger_products.productname else vtiger_service.servicename end as productname,
 					case when vtiger_products.productid != '' then vtiger_products.product_no else vtiger_service.service_no end as productcode,
-					case when vtiger_products.productid != '' then vtiger_products.productcode else '' end as productserialnumber,
+					case when vtiger_products.productid != '' then vtiger_products.productcode else vtiger_servicecf.cf_861 end as productserialnumber,
 					case when vtiger_products.productid != '' then vtiger_products.unit_price else vtiger_service.unit_price end as unit_price,
 					case when vtiger_products.productid != '' then vtiger_products.qtyinstock else 'NA' end as qtyinstock, vtiger_inventoryproductrel.class,
 					case when vtiger_products.productid != '' then 'Products' else 'Services' end as entitytype,
@@ -122,6 +122,7 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 					LEFT JOIN vtiger_crmentity ON vtiger_crmentity.crmid=vtiger_inventoryproductrel.productid
 					LEFT JOIN vtiger_products ON vtiger_products.productid=vtiger_inventoryproductrel.productid
 					LEFT JOIN vtiger_service ON vtiger_service.serviceid=vtiger_inventoryproductrel.productid
+					LEFT JOIN vtiger_servicecf ON vtiger_service.serviceid=vtiger_servicecf.serviceid
 					WHERE id=? ORDER BY sequence_no";
 			$params = array($focus->id);
 	}
@@ -233,8 +234,6 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 			$qty = 1;
 		if ($module != 'WorkOrder' || empty($duration))
 			$duration = 1;
-		if (($module != 'PurchaseOrder' && $module != 'Invoice') || empty($class))
-			$class = '';
 		if (($module != 'PurchaseOrder' && $module != 'Invoice') || empty($unit_of_measure))
 			$unit_of_measure = '';
 		if (($module != 'MaterialsReceivingReport' && $module != 'Invoice' && $module != 'SalesOrder') || empty($storage_location))

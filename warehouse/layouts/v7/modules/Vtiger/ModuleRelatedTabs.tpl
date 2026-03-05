@@ -16,114 +16,51 @@
 				</button>
 			</div>
 
-			<div class="collapse navbar-collapse" id="nav-tabs" style="display: flex; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;">
-				<ul class="nav nav-tabs" style="display: flex; flex-wrap: nowrap; padding-left: 0;">
-					{foreach item=RELATED_LINK from=$DETAILVIEW_LINKS['DETAILVIEWTAB']}
-						{assign var=RELATEDLINK_URL value=$RELATED_LINK->getUrl()}
-						{assign var=RELATEDLINK_LABEL value=$RELATED_LINK->getLabel()}
-						{assign var=RELATED_TAB_LABEL value={vtranslate('SINGLE_'|cat:$MODULE_NAME, $MODULE_NAME)}|cat:" "|cat:$RELATEDLINK_LABEL}
-						<li class="tab-item {if $RELATED_TAB_LABEL==$SELECTED_TAB_LABEL}active{/if}" data-url="{$RELATEDLINK_URL}&tab_label={$RELATED_TAB_LABEL}&app={$SELECTED_MENU_CATEGORY}" data-label-key="{$RELATEDLINK_LABEL}" data-link-key="{$RELATED_LINK->get('linkKey')}" >
-							<a href="{$RELATEDLINK_URL}&tab_label={$RELATEDLINK_LABEL}&app={$SELECTED_MENU_CATEGORY}" class="textOverflowEllipsis">
-								<span class="tab-label"><strong>{vtranslate($RELATEDLINK_LABEL,{$MODULE_NAME})}</strong></span>
-							</a>
-						</li>
-					{/foreach}
-
-					{assign var=RELATEDTABS value=$DETAILVIEW_LINKS['DETAILVIEWRELATED']}
-                                        {if !empty($RELATEDTABS)}
-                                            {assign var=COUNT value=$RELATEDTABS|@count}
-
-                                            {assign var=LIMIT value = 10}
-                                            {if $COUNT gt 10}
-                                                    {assign var=COUNT1 value = $LIMIT}
-                                            {else}
-                                                    {assign var=COUNT1 value=$COUNT}
-                                            {/if}
-
-                                            {for $i = 0 to $COUNT1-1}
-                                                    {assign var=RELATED_LINK value=$RELATEDTABS[$i]}
-                                                    {assign var=RELATEDMODULENAME value=$RELATED_LINK->getRelatedModuleName()}
-                                                    {assign var=RELATEDFIELDNAME value=$RELATED_LINK->get('linkFieldName')}
-                                                    {assign var="DETAILVIEWRELATEDLINKLBL" value= vtranslate($RELATED_LINK->getLabel(),$RELATEDMODULENAME)}
-                                                    <li class="tab-item {if (trim($RELATED_LINK->getLabel())== trim($SELECTED_TAB_LABEL)) && ($RELATED_LINK->getId() == $SELECTED_RELATION_ID)}active{/if}" data-url="{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" data-label-key="{$RELATED_LINK->getLabel()}"
-                                                            data-module="{$RELATEDMODULENAME}" data-relation-id="{$RELATED_LINK->getId()}" {if $RELATEDMODULENAME eq "ModComments"} title {else} title="{$DETAILVIEWRELATEDLINKLBL}"{/if} {if $RELATEDFIELDNAME}data-relatedfield ="{$RELATEDFIELDNAME}"{/if}>
-                                                            <a href="index.php?{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" class="textOverflowEllipsis" displaylabel="{$DETAILVIEWRELATEDLINKLBL}" recordsCount="" >
-                                                                    {if $RELATEDMODULENAME eq "ModComments"}
-                                                                            <span class="tab-icon"><i class="fa fa-comment" style="font-size: 24px"></i></span>
-                                                                    {else}
-                                                                            <span class="tab-icon">
-                                                                                    {assign var=RELATED_MODULE_MODEL value=Vtiger_Module_Model::getInstance($RELATEDMODULENAME)}
-                                                                                    {$RELATED_MODULE_MODEL->getModuleIcon()}
-                                                                            </span>
-                                                                    {/if}
-                                                                    &nbsp;<span class="numberCircle hide">0</span>
-                                                            </a>
-                                                    </li>
-                                                    {if ($RELATED_LINK->getId() == {$smarty.request.relationId})}
-                                                            {assign var=MORE_TAB_ACTIVE value='true'}
-                                                    {/if}
-                                            {/for}
-                                            {if $MORE_TAB_ACTIVE neq 'true'}
-                                                    {for $i = 0 to $COUNT-1}
-                                                            {assign var=RELATED_LINK value=$RELATEDTABS[$i]}
-                                                            {if ($RELATED_LINK->getId() == {$smarty.request.relationId})}
-                                                                    {assign var=RELATEDMODULENAME value=$RELATED_LINK->getRelatedModuleName()}
-                                                                    {assign var=RELATEDFIELDNAME value=$RELATED_LINK->get('linkFieldName')}
-                                                                    {assign var="DETAILVIEWRELATEDLINKLBL" value= vtranslate($RELATED_LINK->getLabel(),$RELATEDMODULENAME)}
-                                                                    <li class="more-tab moreTabElement active"  data-url="{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" data-label-key="{$RELATED_LINK->getLabel()}"
-                                                                            data-module="{$RELATEDMODULENAME}" data-relation-id="{$RELATED_LINK->getId()}" {if $RELATEDMODULENAME eq "ModComments"} title {else} title="{$DETAILVIEWRELATEDLINKLBL}"{/if} {if $RELATEDFIELDNAME}data-relatedfield ="{$RELATEDFIELDNAME}"{/if}>
-                                                                            <a href="index.php?{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" class="textOverflowEllipsis" displaylabel="{$DETAILVIEWRELATEDLINKLBL}" recordsCount="" >
-                                                                                    {if $RELATEDMODULENAME eq "ModComments"}
-                                                                                            <span class="tab-icon"><i class="fa fa-comment" style="font-size: 24px"></i></span>
-                                                                                    {else}
-                                                                                            <span class="tab-icon">
-                                                                                                    {assign var=RELATED_MODULE_MODEL value=Vtiger_Module_Model::getInstance($RELATEDMODULENAME)}
-                                                                                                    {$RELATED_MODULE_MODEL->getModuleIcon()}
-                                                                                            </span>
-                                                                                    {/if}
-                                                                                    &nbsp;<span class="numberCircle hide">0</span>
-                                                                            </a>
-                                                                    </li>
-                                                                    {break}
-                                                            {/if}
-                                                    {/for}
-                                            {/if}
-                                            {if $COUNT gt $LIMIT}
-                                                    <li class="dropdown related-tab-more-element">
-                                                            <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle">
-                                                                    <span class="tab-label">
-                                                                            <strong>{vtranslate("LBL_MORE",$MODULE_NAME)}</strong> &nbsp; <b class="fa fa-caret-down"></b>
-                                                                    </span>
-                                                            </a>
-                                                            <ul class="dropdown-menu pull-right" id="relatedmenuList">
-                                                                    {for $j = $COUNT1 to $COUNT-1}
-                                                                            {assign var=RELATED_LINK value=$RELATEDTABS[$j]}
-                                                                            {assign var=RELATEDMODULENAME value=$RELATED_LINK->getRelatedModuleName()}
-                                                                            {assign var=RELATEDFIELDNAME value=$RELATED_LINK->get('linkFieldName')}
-                                                                            {assign var="DETAILVIEWRELATEDLINKLBL" value= vtranslate($RELATED_LINK->getLabel(),$RELATEDMODULENAME)}
-                                                                            <li class="more-tab {if (trim($RELATED_LINK->getLabel())== trim($SELECTED_TAB_LABEL)) && ($RELATED_LINK->getId() == $SELECTED_RELATION_ID)}active{/if}" data-url="{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" data-label-key="{$RELATED_LINK->getLabel()}"
-                                                                                    data-module="{$RELATEDMODULENAME}" title="" data-relation-id="{$RELATED_LINK->getId()}" {if $RELATEDFIELDNAME}data-relatedfield ="{$RELATEDFIELDNAME}"{/if}>
-                                                                                    <a href="index.php?{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" displaylabel="{$DETAILVIEWRELATEDLINKLBL}" recordsCount="">
-                                                                                            {if $RELATEDMODULENAME eq "ModComments"}
-                                                                                                <span class="tab-icon textOverflowEllipsis">
-                                                                                                    <i class="fa fa-comment"></i> &nbsp;<span class="content">{$DETAILVIEWRELATEDLINKLBL}</span>
-                                                                                                </span>
-                                                                                            {else}
-                                                                                                    {assign var=RELATED_MODULE_MODEL value=Vtiger_Module_Model::getInstance($RELATEDMODULENAME)}
-                                                                                                    <span class="tab-icon textOverflowEllipsis">
-                                                                                                            {$RELATED_MODULE_MODEL->getModuleIcon()}
-                                                                                                            <span class="content"> &nbsp;{$DETAILVIEWRELATEDLINKLBL}</span>
-                                                                                                    </span>
-                                                                                            {/if}
-                                                                                            &nbsp;<span class="numberCircle hide">0</span>
-                                                                                    </a>
-                                                                            </li>
-                                                                    {/for}
-                                                            </ul>
-                                                    </li>
-                                            {/if}
-                                        {/if}
-				</ul>
+			<div class="collapse navbar-collapse" id="nav-tabs" style="overflow: visible;">
+				<div class="row col-lg-12" style="margin-left: 0; display: flex; flex-wrap: wrap;">
+					<div class="col-lg-2 col-md-5 col-sm-12" style="padding: 0;">
+						<ul class="nav nav-tabs main-tabs" style="display: flex; flex-wrap: nowrap; justify-content: center; border-bottom: none !important;">
+							{foreach item=RELATED_LINK from=$DETAILVIEW_LINKS['DETAILVIEWTAB']}
+								{assign var=RELATEDLINK_URL value=$RELATED_LINK->getUrl()}
+								{assign var=RELATEDLINK_LABEL value=$RELATED_LINK->getLabel()}
+								{assign var=RELATED_TAB_LABEL value={vtranslate('SINGLE_'|cat:$MODULE_NAME, $MODULE_NAME)}|cat:" "|cat:$RELATEDLINK_LABEL}
+								<li class="tab-item {if $RELATED_TAB_LABEL==$SELECTED_TAB_LABEL}active{/if}" data-url="{$RELATEDLINK_URL}&tab_label={$RELATED_TAB_LABEL}&app={$SELECTED_MENU_CATEGORY}" data-label-key="{$RELATEDLINK_LABEL}" data-link-key="{$RELATED_LINK->get('linkKey')}" >
+									<a href="{$RELATEDLINK_URL}&tab_label={$RELATEDLINK_LABEL}&app={$SELECTED_MENU_CATEGORY}">
+										<span class="tab-label"><strong>{vtranslate($RELATEDLINK_LABEL,{$MODULE_NAME})}</strong></span>
+									</a>
+								</li>
+							{/foreach}
+						</ul>
+					</div>
+					<div class="col-lg-10 col-md-7 col-sm-12">
+						<ul class="nav nav-tabs related-icons" style="display: flex; flex-wrap: wrap; border-bottom: none !important; padding-left: 0;">
+							{assign var=RELATEDTABS value=$DETAILVIEW_LINKS['DETAILVIEWRELATED']}
+							{if !empty($RELATEDTABS)}
+								{assign var=COUNT value=$RELATEDTABS|@count}
+								{for $i = 0 to $COUNT-1}
+									{assign var=RELATED_LINK value=$RELATEDTABS[$i]}
+									{assign var=RELATEDMODULENAME value=$RELATED_LINK->getRelatedModuleName()}
+									{assign var=RELATEDFIELDNAME value=$RELATED_LINK->get('linkFieldName')}
+									{assign var="DETAILVIEWRELATEDLINKLBL" value={vtranslate($RELATED_LINK->getLabel(),$RELATEDMODULENAME)}}
+									<li class="tab-item {if (trim($RELATED_LINK->getLabel())== trim($SELECTED_TAB_LABEL)) && ($RELATED_LINK->getId() == $SELECTED_RELATION_ID)}active{/if}" data-url="{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" data-label-key="{$RELATED_LINK->getLabel()}"
+											data-module="{$RELATEDMODULENAME}" data-relation-id="{$RELATED_LINK->getId()}" {if $RELATEDMODULENAME eq "ModComments"} title {else} title="{$DETAILVIEWRELATEDLINKLBL}"{/if} {if $RELATEDFIELDNAME}data-relatedfield ="{$RELATEDFIELDNAME}"{/if}>
+											<a href="index.php?{$RELATED_LINK->getUrl()}&tab_label={$RELATED_LINK->getLabel()}&app={$SELECTED_MENU_CATEGORY}" class="textOverflowEllipsis" displaylabel="{$DETAILVIEWRELATEDLINKLBL}" recordsCount="" >
+													{if $RELATEDMODULENAME eq "ModComments"}
+															<span class="tab-icon"><i class="fa fa-comment" style="font-size: 24px"></i></span>
+													{else}
+															<span class="tab-icon">
+															{assign var=RELATED_MODULE_MODEL value=Vtiger_Module_Model::getInstance($RELATEDMODULENAME)}
+															{$RELATED_MODULE_MODEL->getModuleIcon()}
+													</span>
+													{/if}
+													&nbsp;<span class="numberCircle hide">0</span>
+											</a>
+									</li>
+								{/for}
+							{/if}
+						</ul>
+					</div>
+				</div>
 			</div>
 		</nav>
 	</div>

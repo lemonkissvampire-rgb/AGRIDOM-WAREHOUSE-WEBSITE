@@ -19,6 +19,8 @@ class CashAdvance_DetailView_Model extends Vtiger_DetailView_Model {
 	public function getDetailViewLinks($linkParams) {
 		$currentUserModel = Users_Privileges_Model::getCurrentUserPrivilegesModel();
 
+		global $adb;
+
 		$linkModelList = parent::getDetailViewLinks($linkParams);
 		$recordModel = $this->getRecord();
 
@@ -29,6 +31,28 @@ class CashAdvance_DetailView_Model extends Vtiger_DetailView_Model {
 			'linkicon' => ''
 				);
 		$linkModelList['DETAILVIEW'][] = Vtiger_Link_Model::getInstanceFromValues($detailViewLinks);
+
+		$cashadvanceId = $recordModel->getId();
+
+		$sql = "SELECT liquidationid 
+				FROM vtiger_liquidation
+				WHERE cashadvanceid = ? AND liquidationid > 0";
+		$params = array($cashadvanceId);
+		
+		$liquidationId = $adb->pquery($sql, $params)->fields[0];
+
+		if (!$liquidationId) {
+			$liquidationModuleModel = Vtiger_Module_Model::getInstance('Liquidation');
+			if($currentUserModel->hasModuleActionPermission($liquidationModuleModel->getId(), 'CreateView')) {
+				$basicActionLink = array(
+					'linktype' => 'DETAILVIEW',
+					'linklabel' => 'LBL_CONVERT_TO_LIQUIDATION',
+					'linkurl' => $recordModel->getConvertToLiquidationUrl(),
+					'linkicon' => ''
+				);
+				$linkModelList['DETAILVIEW'][] = Vtiger_Link_Model::getInstanceFromValues($basicActionLink);
+			}
+		}
 
 		return $linkModelList;
 	}

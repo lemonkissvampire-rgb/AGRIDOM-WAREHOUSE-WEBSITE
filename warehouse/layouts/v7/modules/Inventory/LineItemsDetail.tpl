@@ -112,11 +112,9 @@
                             <span class="redColor">*</span><strong>{vtranslate({$LINEITEM_FIELDS['productid']->get('label')},$MODULE_NAME)}</strong>
                         </td>
                     {/if}
-                    {if $MODULE_NAME eq 'PurchaseOrder' || $MODULE_NAME eq 'Invoice'}
-                        <td class="lineItemFieldName">
-                            <strong>Class</strong>
-                        </td>
-                    {/if}
+                    <td class="lineItemFieldName">
+                        <strong>Class</strong>
+                    </td>
                     {if $MODULE_NAME eq 'WorkOrder'}
                         <td class="lineItemFieldName">
                             <strong>Quantity / Hectares</strong>
@@ -200,11 +198,9 @@
                             </td>
                         {/if}
 
-                        {if $MODULE eq 'PurchaseOrder' || $MODULE_NAME eq 'Invoice'}
-                            <td>
-                                {$LINE_ITEM_DETAIL["class$INDEX"]}
-                            </td>
-                        {/if}
+                        <td>
+                            {$LINE_ITEM_DETAIL["class$INDEX"]}
+                        </td>
 
                         {if $QUANTITY_VIEWABLE}
                             <td>

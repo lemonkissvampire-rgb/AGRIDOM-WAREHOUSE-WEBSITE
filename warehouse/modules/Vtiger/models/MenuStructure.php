@@ -230,7 +230,7 @@ class Vtiger_MenuStructure_Model extends Vtiger_Base_Model {
 	 * @return <array>
 	 */
 	public static function getAppMenuList(){
-		return array('MARKETING','SALES','INVENTORY','OPERATIONS','ANALYTICS','SMI','SUPPORT','FLEET','PROJECT','TOOLS');
+		return array('MARKETING','SALES','INVENTORY','OPERATIONS','ANALYTICS','SMI','SUPPORT','FINANCE','FLEET','PROJECT','TOOLS');
 	}
 
 	public static function getAppIcons() {
@@ -243,7 +243,8 @@ class Vtiger_MenuStructure_Model extends Vtiger_Base_Model {
 								'OPERATIONS'=> 'fa-leaf',
 								'ANALYTICS' => 'fa-signal',
 								'SMI' => 'fa-cubes',
-								'FLEET' => 'fa-car'
+								'FLEET' => 'fa-car',
+								'FINANCE' => 'fa-money'
 							);
 		return $appImageIcons;
 	}

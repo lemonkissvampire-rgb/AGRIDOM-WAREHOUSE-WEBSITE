@@ -936,13 +936,18 @@ class CRMEntity {
 						// Avoid multirow table joins.
 						continue;
 					}
-					$joinCondition = "($tablename.$tableindex = vtiger_crmentity.crmid ";
-					if($current_user && Vtiger_Functions::isUserSpecificFieldTable($tablename, $module)) {
-						$joinCondition .= " AND $tablename.userid = ".$current_user->id;
+					else if ($tablename == 'vtiger_assetscfPartFrom') {
+						$from_clause .= " LEFT JOIN vtiger_assetscf as vtiger_assetscfPartFrom ON vtiger_products.part_from = vtiger_assetscfPartFrom.assetsid";
 					}
-					$joinCondition .= " )";
-					$from_clause .= sprintf(' %s %s ON %s', $join_type,
-						$tablename, $joinCondition);
+					else {
+						$joinCondition = "($tablename.$tableindex = vtiger_crmentity.crmid ";
+						if($current_user && Vtiger_Functions::isUserSpecificFieldTable($tablename, $module)) {
+							$joinCondition .= " AND $tablename.userid = ".$current_user->id;
+						}
+						$joinCondition .= " )";
+						$from_clause .= sprintf(' %s %s ON %s', $join_type,
+							$tablename, $joinCondition);
+					}
 				}
 			}
 

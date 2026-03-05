@@ -149,33 +149,18 @@
 		{/if}
 	</div>
 <!-- Create Fuel PO Request Modal Structure -->
-<style>
-    #createFuelPORequestModalContent::-webkit-scrollbar {
-        width: 8px; /* Width of the scrollbar */
-    }
-    #createFuelPORequestModalContent::-webkit-scrollbar-track {
-        background: #f1f1f1; /* Background of the track */
-    }
-    #createFuelPORequestModalContent::-webkit-scrollbar-thumb {
-        background: #666; /* Scrollbar thumb color */
-        border-radius: 10px; /* Rounded corners */
-    }
-    #createFuelPORequestModalContent::-webkit-scrollbar-thumb:hover {
-        background: #555; /* Thumb color on hover */
-    }
-</style>
 {if $VIEW != 'Edit'}
-	<br>
-	<div id="createFuelPORequestModal" style="display: none; position: fixed; z-index: 5; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center;">
-		<div id="createFuelPORequestModalContent" style="background-color: #fff; padding-bottom: 20px; padding-right: 20px; padding-left: 20px; border: 1px solid #888; width: 370px; max-height: 85%; text-align: center; box-sizing: border-box; overflow-y: auto;">
-			<!-- Sticky Header -->
-			<div style="position: sticky; top: 0; background-color: white; z-index: 10; padding-top: 5px; width: 100%; height: 70px;">	
-				<span id="createFuelPORequestCloseModal" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; ">&times;</span>
-				<br>
-				<h3 style="margin: 0;">Create Fuel PO Request</h3>
+	<div id="createFuelPORequestModal" class="fuel-po-modal" style="display: none;">
+		<div id="createFuelPORequestModalContent" class="fuel-po-modal-content">
+			<!-- Modal Header -->
+			<div class="fuel-po-header">
+				<h3 id="modalTitle">{vtranslate('LBL_CREATE', $MODULE)} {vtranslate($MODULE, $MODULE)}</h3>
+				<span id="createFuelPORequestCloseModal" class="fuel-po-close">&times;</span>
 			</div>
+			
 			<form id="EditView" method="POST" action="index.php?module=FleetPORequest&action=CreateFleetPORequest" enctype="multipart/form-data" style="margin-top: 0px;">
-					<table>
+				<div class="fuel-po-body">
+					<table style="width: 100%; border-collapse: separate; border-spacing: 0;">
 					{foreach $CREATE_FIELDS as $CREATE_FIELD_MODEL}
 						{if $CREATE_FIELD_MODEL->get('uitype') == 102 || $CREATE_FIELD_MODEL->get('uitype') == 73}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
@@ -186,63 +171,55 @@
 							{assign var="REFERENCE_LIST_COUNT" value=php7_count($REFERENCE_LIST)}
 							{assign var="SPECIAL_VALATOR" value=$FIELD_MODEL->getValidator()}
 							{assign var="AUTOFILL_VALUE" value=$FIELD_MODEL->getAutoFillValue()}
-							{assign var="QUICKCREATE_RESTRICTED_MODULES" value=Vtiger_Functions::getNonQuickCreateSupportedModules()}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">
-									<div class="referencefield-wrapper {if $FIELD_VALUE neq 0} selected {/if}" 
-										style="display: flex; align-items: left; text-align: left;">
-										<input name="popupReferenceModule" type="hidden" value="{$FIELD_INFO['referencemodules'][0]}" />
-										{assign var="displayId" value=$FIELD_VALUE}
-										<div class="input-group" style="display: flex; align-items: left">
-											<!-- Hidden field -->
-											<input name="{$FIELD_MODEL->getFieldName()}" type="hidden"
-												value="{$FIELD_VALUE}" class="sourceField"
-												data-displayvalue='{$FIELD_MODEL->getEditViewDisplayValue($FIELD_MODEL->get('fieldvalue'))}'
-												{if $AUTOFILL_VALUE} data-autofill={Zend_Json::encode($AUTOFILL_VALUE)} {/if}/>
-
-											<!-- Input textbox -->
-											<input id="{$FIELD_NAME}_display" name="{$FIELD_MODEL->getFieldName()}_display"
-												data-fieldname="{$FIELD_MODEL->getFieldName()}"
-												data-fieldtype="reference" type="text"
-												class="marginLeftZero autoComplete inputElement"
-												value="{$FIELD_MODEL->getEditViewDisplayValue($displayId)}"
-												placeholder="{vtranslate('LBL_TYPE_SEARCH',$MODULE)}"
-												style="width: 120px; vertical-align: middle; display: inline-block;"
-												{if $displayId neq 0}disabled="disabled"{/if}
-												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" data-rule-reference_required="true" {/if}
-												{if php7_count($FIELD_INFO['validator'])} 
-													data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-												{/if} />
-
-											<!-- Clear button -->
-											<a href="#" class="clearReferenceSelection {if $FIELD_VALUE eq 0}hide{/if}"
-												style="display: inline-block; width: 20px; line-height: 18.67px; text-align: center;">
-												x
-											</a>
-
-											<!-- Search button -->
-											<span class="input-group-addon relatedPopup cursorPointer"
-												title="{vtranslate('LBL_SELECT', $MODULE)}"
-												style="vertical-align: middle; width: 30px; display: inline-block; height: 30px; line-height: 30px; padding: 0;">
-												<i id="{$MODULE}_editView_fieldName_{$FIELD_NAME}_select" class="fa fa-search"></i>
-											</span>
-
-											<!-- Create button -->
-											{if Users_Privileges_Model::isPermitted($FIELD_INFO['referencemodules'][0], 'Create')}
-											<span class="input-group-addon createReferenceRecord cursorPointer clearfix"
-												title="{vtranslate('LBL_CREATE', $MODULE)}"
-												style="vertical-align: middle; width: 30px; display: inline-block; height: 30px; line-height: 30px; padding: 0;">
-												<i id="{$MODULE}_editView_fieldName_{$FIELD_NAME}_create" class="fa fa-plus"></i>
-											</span>
-											{/if}
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<div class="referencefield-wrapper {if $FIELD_VALUE neq 0} selected {/if}">
+												<input name="popupReferenceModule" type="hidden" value="{$FIELD_INFO['referencemodules'][0]}" />
+												{assign var="displayId" value=$FIELD_VALUE}
+												<div class="input-group">
+													<input name="{$FIELD_MODEL->getFieldName()}" type="hidden"
+														value="{$FIELD_VALUE}" class="sourceField"
+														data-displayvalue='{$FIELD_MODEL->getEditViewDisplayValue($FIELD_MODEL->get('fieldvalue'))}'
+														{if $AUTOFILL_VALUE} data-autofill={Zend_Json::encode($AUTOFILL_VALUE)} {/if}/>
+	
+													<input id="{$FIELD_NAME}_display" name="{$FIELD_MODEL->getFieldName()}_display"
+														data-fieldname="{$FIELD_MODEL->getFieldName()}"
+														data-fieldtype="reference" type="text"
+														class="autoComplete inputElement"
+														value="{$FIELD_MODEL->getEditViewDisplayValue($displayId)}"
+														placeholder="{vtranslate('LBL_TYPE_SEARCH',$MODULE)}"
+														{if $displayId neq 0}disabled="disabled"{/if}
+														{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" data-rule-reference_required="true" {/if}
+														{if php7_count($FIELD_INFO['validator'])} 
+															data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
+														{/if} />
+	
+													<a href="#" class="clearReferenceSelection {if $FIELD_VALUE eq 0}hide{/if}"
+														style="padding: 5px; text-align: center;">x</a>
+	
+													<span class="input-group-addon relatedPopup cursorPointer"
+														title="{vtranslate('LBL_SELECT', $MODULE)}">
+														<i id="{$MODULE}_editView_fieldName_{$FIELD_NAME}_select" class="fa fa-search"></i>
+													</span>
+	
+													{if Users_Privileges_Model::isPermitted($FIELD_INFO['referencemodules'][0], 'Create')}
+													<span class="input-group-addon createReferenceRecord cursorPointer clearfix"
+														title="{vtranslate('LBL_CREATE', $MODULE)}">
+														<i id="{$MODULE}_editView_fieldName_{$FIELD_NAME}_create" class="fa fa-plus"></i>
+													</span>
+													{/if}
+												</div>
+											</div>
 										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('fieldDataType') == 'date'}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
@@ -250,282 +227,215 @@
 							{assign var="dateFormat" value=$USER_MODEL->get('date_format')}
 							{assign var="FIELD_NAME" value=$FIELD_MODEL->getFieldName()}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">
-									<div class="input-group" style="margin-bottom: 3px" style="display: flex; align-items: left; text-align: left;">
-										<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" class="dateField form-control {if $IGNOREUIREGISTRATION}ignore-ui-registration{/if}" data-fieldname="{$FIELD_NAME}" data-fieldtype="date" name="{$FIELD_NAME}" data-date-format="{$dateFormat}"
-											value="{$FIELD_MODEL->getEditViewDisplayValue($FIELD_MODEL->get('fieldvalue'))}" {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
-											{if $MODE eq 'edit' && $FIELD_NAME eq 'due_date'} data-user-changed-time="true" {/if}
-											{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
-											{if php7_count($FIELD_INFO['validator'])}
-												data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-											{/if}  data-rule-date="true" 
-											style="width: 150px;; vertical-align: middle; display: inline-block;" />
-										<span class="input-group-addon" style="vertical-align: middle; width: 30px; display: inline-block; float:left; height: 30px; line-height: 30px; padding: 0;"><i class="fa fa-calendar "></i></span>
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<div class="input-group">
+												<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" 
+													class="dateField form-control {if $IGNOREUIREGISTRATION}ignore-ui-registration{/if}" 
+													data-fieldname="{$FIELD_NAME}" data-fieldtype="date" name="{$FIELD_NAME}" 
+													data-date-format="{$dateFormat}" 
+													value="{$FIELD_MODEL->getEditViewDisplayValue($FIELD_MODEL->get('fieldvalue'))}" 
+													{if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
+													{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
+													{if php7_count($FIELD_INFO['validator'])}
+														data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
+													{/if}  data-rule-date="true" />
+												<span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+											</div>
+										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('uitype') == 16 || $CREATE_FIELD_MODEL->get('uitype') == 15}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
 							{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
 							{assign var=PICKLIST_VALUES value=$FIELD_INFO['editablepicklistvalues']}
-							{assign var=PICKLIST_COLORS value=$FIELD_INFO['picklistColors']}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left:{if $FIELD_MODEL->get('name') == 'cf_933'}13px{else if $FIELD_MODEL->get('name') == 'cf_925'}13px{else}10px{/if}">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">
-									<div style="display: flex; align-items: left; text-align: left;">
-										<select style="width:180px" data-fieldname="{$FIELD_MODEL->getFieldName()}" data-fieldtype="picklist" class="select2" type="picklist" name="{$FIELD_MODEL->getFieldName()}" {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if} data-selected-value='{$FIELD_MODEL->get('fieldvalue')}'
-											{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
-											{if php7_count($FIELD_INFO['validator'])}
-												data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-											{/if}
-											>
-											{if $FIELD_MODEL->isEmptyPicklistOptionAllowed()}<option value="">{vtranslate('LBL_SELECT_OPTION','Vtiger')}</option>{/if}
-											{foreach item=PICKLIST_VALUE key=PICKLIST_NAME from=$PICKLIST_VALUES}
-												{assign var=CLASS_NAME value="picklistColor_{$FIELD_MODEL->getFieldName()}_{$PICKLIST_NAME|replace:' ':'_'}"}
-												<option value="{Vtiger_Util_Helper::toSafeHTML($PICKLIST_NAME)}" {if isset($PICKLIST_COLORS[$PICKLIST_NAME]) && $PICKLIST_COLORS[$PICKLIST_NAME]}class="{$CLASS_NAME}"{/if} {if trim(decode_html($FIELD_MODEL->get('fieldvalue'))) eq trim($PICKLIST_NAME)} selected {/if}>{$PICKLIST_VALUE}</option>
-											{/foreach}
-
-											{if $FIELD_MODEL->get('fieldvalue') neq ''}
-												{assign var=SELECTED_VALUE_FOUND value=false}
-												{foreach item=PICKLIST_NAME from=$PICKLIST_VALUES}
-													{if trim(decode_html($FIELD_MODEL->get('fieldvalue'))) eq trim($PICKLIST_NAME)}
-														{assign var=SELECTED_VALUE_FOUND value=true}
-													{/if}
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<select data-fieldname="{$FIELD_MODEL->getFieldName()}" data-fieldtype="picklist" 
+												class="select2 inputElement" name="{$FIELD_MODEL->getFieldName()}" 
+												{if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if} 
+												data-selected-value='{$FIELD_MODEL->get('fieldvalue')}'
+												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
+												{if php7_count($FIELD_INFO['validator'])}
+													data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
+												{/if}>
+												{if $FIELD_MODEL->isEmptyPicklistOptionAllowed()}<option value="">{vtranslate('LBL_SELECT_OPTION','Vtiger')}</option>{/if}
+												{foreach item=PICKLIST_VALUE key=PICKLIST_NAME from=$PICKLIST_VALUES}
+													<option value="{Vtiger_Util_Helper::toSafeHTML($PICKLIST_NAME)}" {if trim(decode_html($FIELD_MODEL->get('fieldvalue'))) eq trim($PICKLIST_NAME)} selected {/if}>{$PICKLIST_VALUE}</option>
 												{/foreach}
-												{if $SELECTED_VALUE_FOUND eq false}
-													<option value="{$FIELD_MODEL->get('fieldvalue')}" selected>{$FIELD_MODEL->get('fieldvalue')}</option>
-												{/if}
-											{/if}
-										</select>
+											</select>
+										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
-						{else if $CREATE_FIELD_MODEL->get('uitype') == 11}
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
+						{else if $CREATE_FIELD_MODEL->get('uitype') == 11 || $CREATE_FIELD_MODEL->get('uitype') == 7}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
 							{assign var="FIELD_NAME" value=$FIELD_MODEL->getFieldName()}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">						
-									<div style="display: flex; align-items: left; text-align: left;">
-										<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" class="inputElement" name="{$FIELD_NAME}"
-										value="{$FIELD_MODEL->get('fieldvalue')}" {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
-										{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
-										{if php7_count($FIELD_INFO['validator'])}
-											data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-										{/if}
-										style="width:180px"
-										/>
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" class="inputElement" name="{$FIELD_NAME}"
+												value="{$FIELD_MODEL->get('fieldvalue')}" {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
+												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
+												{if php7_count($FIELD_INFO['validator'])}
+													data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
+												{/if} />
+										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
-						{else if $CREATE_FIELD_MODEL->get('uitype') == 7}
-							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
-							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
-							{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
-							{assign var="FIELD_VALUE" value=$FIELD_MODEL->get('fieldvalue')}
-							{assign var="FIELD_NAME" value=$FIELD_MODEL->getFieldName()}
-							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">						
-									<div style="display: flex; align-items: left; text-align: left;">
-										<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" class="inputElement" name="{$FIELD_NAME}"
-										value="{$FIELD_VALUE}" {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
-										{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
-										{if php7_count($FIELD_INFO['validator'])}
-											data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-										{/if}
-										style="width:180px"
-										/>
-									</div>
-								</td>
-							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('uitype') == 19}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
 							{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
 							{assign var="FIELD_NAME" value=$FIELD_MODEL->getFieldName()}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">						
-									<div style="display: flex; align-items: left; text-align: left;">
-										<textarea rows="3" id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" class="inputElement textAreaElement col-lg-12 {if $FIELD_MODEL->isNameField()}nameField{/if}" name="{$FIELD_NAME}" {if $FIELD_NAME eq "notecontent"}id="{$FIELD_NAME}"{/if} {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
-											{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
-											{if php7_count($FIELD_INFO['validator'])}
-												data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-											{/if}
-											style="width:180px"
-											>
-										{purifyHtmlEventAttributes($FIELD_MODEL->get('fieldvalue'),true)|regex_replace:"/(?!\w)\&nbsp;(?=\w)/":" "}
-										</textarea>
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<textarea rows="3" id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" 
+												class="inputElement textAreaElement" name="{$FIELD_NAME}" 
+												{if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
+												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}>{purifyHtmlEventAttributes($FIELD_MODEL->get('fieldvalue'),true)|regex_replace:"/(?!\w)\&nbsp;(?=\w)/":" "}</textarea>
+										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('uitype') == 53}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
-							{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
 							{assign var=ALL_ACTIVEUSER_LIST value=$FIELD_INFO['picklistvalues'][vtranslate('LBL_USERS')]}
 							{assign var=ALL_ACTIVEGROUP_LIST value=$FIELD_INFO['picklistvalues'][vtranslate('LBL_GROUPS')]}
 							{assign var=ASSIGNED_USER_ID value=$FIELD_MODEL->get('name')}
 							{assign var=CURRENT_USER_ID value=$USER_MODEL->get('id')}
-							{assign var=FIELD_VALUE value=$FIELD_MODEL->get('fieldvalue')}
-
-							{assign var=ACCESSIBLE_USER_LIST value=$USER_MODEL->getAccessibleUsersForModule($MODULE)}
-							{assign var=ACCESSIBLE_GROUP_LIST value=$USER_MODEL->getAccessibleGroupForModule($MODULE)}
-
-							{if $FIELD_VALUE eq ''}
-								{assign var=FIELD_VALUE value=$CURRENT_USER_ID}
-							{/if}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">						
-									<div style="display: flex; align-items: left; text-align: left;">
-										<select style="width:180px" class="inputElement select2" type="owner" data-fieldtype="owner" data-fieldname="{$ASSIGNED_USER_ID}" data-name="{$ASSIGNED_USER_ID}" name="{$ASSIGNED_USER_ID}" 
-												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}
-												{if php7_count($FIELD_INFO['validator'])} 
-													data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-												{/if}
-												>
-											{if $MODULE eq 'FleetPORequest' && $FIELD_MODEL->get('name') eq 'approved_by'} <option value="0">Not Yet Approved</option> {/if}
-											{if $MODULE eq 'FleetPORequest' && $FIELD_MODEL->get('name') eq 'driverid'} <option value="0">No Assignee</option> {/if}
-											{if $MODULE eq 'Assets' && $FIELD_MODEL->get('name') eq 'assigned_user_id'} <option value="0">No Assignee</option> {/if}
-											{if $FIELD_MODEL->isCustomField() || $VIEW_SOURCE eq 'MASSEDIT'} <option value="">{vtranslate('LBL_SELECT_OPTION','Vtiger')}</option> {/if}
-											<optgroup label="{vtranslate('LBL_USERS')}">
-												{foreach key=OWNER_ID item=OWNER_NAME from=$ALL_ACTIVEUSER_LIST}
-														<option value="{$OWNER_ID}" data-picklistvalue= '{$OWNER_NAME}' {if $FIELD_VALUE eq $OWNER_ID && $VIEW_SOURCE neq 'MASSEDIT'} selected {/if}
-															{if array_key_exists($OWNER_ID, $ACCESSIBLE_USER_LIST)} data-recordaccess=true {else} data-recordaccess=false {/if}
-															data-userId="{$CURRENT_USER_ID}">
-														{$OWNER_NAME}
-														</option>
-												{/foreach}
-											</optgroup>
-											<optgroup label="{vtranslate('LBL_GROUPS')}">
-												{foreach key=OWNER_ID item=OWNER_NAME from=$ALL_ACTIVEGROUP_LIST}
-													<option value="{$OWNER_ID}" data-picklistvalue= '{$OWNER_NAME}' {if $FIELD_MODEL->get('fieldvalue') eq $OWNER_ID} selected {/if}
-														{if array_key_exists($OWNER_ID, $ACCESSIBLE_GROUP_LIST)} data-recordaccess=true {else} data-recordaccess=false {/if} >
-													{$OWNER_NAME}
-													</option>
-												{/foreach}
-											</optgroup>
-										</select>
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<select class="inputElement select2" data-fieldname="{$ASSIGNED_USER_ID}" name="{$ASSIGNED_USER_ID}" {if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if}>
+												{if $MODULE eq 'FleetPORequest' && $FIELD_MODEL->get('name') eq 'approved_by'} <option value="0">Not Yet Approved</option> {/if}
+												<optgroup label="{vtranslate('LBL_USERS')}">
+													{foreach key=OWNER_ID item=OWNER_NAME from=$ALL_ACTIVEUSER_LIST}
+															<option value="{$OWNER_ID}" {if $FIELD_MODEL->get('fieldvalue') eq $OWNER_ID} selected {/if}>{$OWNER_NAME}</option>
+													{/foreach}
+												</optgroup>
+												<optgroup label="{vtranslate('LBL_GROUPS')}">
+													{foreach key=OWNER_ID item=OWNER_NAME from=$ALL_ACTIVEGROUP_LIST}
+														<option value="{$OWNER_ID}" {if $FIELD_MODEL->get('fieldvalue') eq $OWNER_ID} selected {/if}>{$OWNER_NAME}</option>
+													{/foreach}
+												</optgroup>
+											</select>
+										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('uitype') == 71}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
-							{assign var="SPECIAL_VALIDATOR" value=$FIELD_MODEL->getValidator()}
 							{assign var="FIELD_NAME" value=$FIELD_MODEL->getFieldName()}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left: 10px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">						
-									<div class="input-group" style="margin-bottom: 3px" style="display: flex; align-items: left; text-align: left;">
-										<span style="inline-block; float:left; width:40px" class="input-group-addon input-group-addon-right">{$USER_MODEL->get('currency_symbol')}</span>
-										<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" class="inputElement currencyField" name="{$FIELD_NAME}"
-										value="{$FIELD_MODEL->getEditViewDisplayValue($FIELD_MODEL->get('fieldvalue'))}" {if !empty($SPECIAL_VALIDATOR)}data-validator='{Zend_Json::encode($SPECIAL_VALIDATOR)}'{/if}
-										{if $FIELD_INFO["mandatory"] eq true} data-rule-required = "true" {/if} data-rule-currency='true'
-										{if php7_count($FIELD_INFO['validator'])}
-											data-specific-rules='{ZEND_JSON::encode($FIELD_INFO["validator"])}'
-										{/if}
-										style="width: 140px; vertical-align: middle; display: inline-block; float:left" />
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<div class="input-group">
+												<span class="input-group-addon">{$USER_MODEL->get('currency_symbol')}</span>
+												<input id="{$MODULE}_editView_fieldName_{$FIELD_NAME}" type="text" class="inputElement currencyField" name="{$FIELD_NAME}"
+												value="{$FIELD_MODEL->getEditViewDisplayValue($FIELD_MODEL->get('fieldvalue'))}" 
+												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if} data-rule-currency='true' />
+											</div>
+										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('uitype') == 105}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
-							{assign var="FIELD_VALUE" value=$FIELD_MODEL->get('fieldvalue')}
-
-							{if $FIELD_VALUE eq ''}
-								{assign var="FIELD_VALUE" value=''}
-							{/if}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left:13px">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">
-									<div class="fileUploadContainer" style="display: flex; flex-direction: column; width: 140px; align-items: left; text-align: left;">
-										<div class="fileUploadBtn btn btn-primary">
-											<span><i class="fa fa-laptop"></i> {vtranslate('LBL_UPLOAD', $MODULE)}</span>
-											<input type="file" class="inputElement" name="{$FIELD_MODEL->getFieldName()}[]" value="{$FIELD_MODEL->get('fieldvalue')}"/>
-										</div>
-										<div class="uploadedFileDetails">
-											<div class="uploadedFileSize"></div>
-											<div class="uploadedFileName"></div>
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:
+										</label>
+										<div class="fuel-po-input-wrap">
+											<div class="fileUploadContainer">
+												<div class="fileUploadBtn btn btn-default">
+													<span><i class="fa fa-upload"></i> {vtranslate('LBL_UPLOAD', $MODULE)}</span>
+													<input type="file" class="inputElement" name="{$FIELD_MODEL->getFieldName()}[]" />
+												</div>
+												<div class="uploadedFileDetails">
+													<div class="uploadedFileSize"></div>
+													<div class="uploadedFileName"></div>
+												</div>
+											</div>
 										</div>
 									</div>
 								</td>
 							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
-							</tr>
+							<tr><td colspan="2" style="height: 15px;"></td></tr>
 						{else if $CREATE_FIELD_MODEL->get('uitype') == 107}
 							{assign var="FIELD_MODEL" value=$CREATE_FIELD_MODEL}
 							{assign var="FIELD_INFO" value=$FIELD_MODEL->getFieldInfo()}
-							{assign var="FIELD_VALUE" value=$FIELD_MODEL->get('fieldvalue')}
 							{assign var="UI_TYPE_MODEL" value=$FIELD_MODEL->getUITypeModel()}
 							{assign var="COMPANIES" value=$UI_TYPE_MODEL->getCompanies()}
-
-							{if $FIELD_VALUE eq ''}
-								{assign var="FIELD_VALUE" value=''}
-							{/if}
 							<tr>
-								<td class="colspan=1" style="font-size:15px; width:15px; text-align: center; padding-left:{if $FIELD_MODEL->get('name') == 'cf_933'}13px{else if $FIELD_MODEL->get('name') == 'cf_925'}13px{else}10px{/if}">{$FIELD_MODEL->get('label')}:</td>
-								<td class="colspan=1" style="vertical-align: middle; padding-left:15px">
-									<div style="display: flex; align-items: left; text-align: left;">
-										<select style="width:180px" class="inputElement select2" type="company" data-fieldtype="company" data-fieldname="{$FIELD_MODEL->getFieldName()}" data-name="{$FIELD_MODEL->getFieldName()}" name="{$FIELD_MODEL->getFieldName()}" 
-												{if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if} >
-											{foreach $COMPANIES as $company}
-												<option value="{$company['id']}" {if $FIELD_VALUE == $company['id']}selected{/if}>
-													{$company['name']}
-												</option>
-											{/foreach}
-										</select>
+								<td colspan="2" style="padding: 0;">
+									<div class="fuel-po-field-row">
+										<label class="fuel-po-label">
+											{$FIELD_MODEL->get('label')}:{if $FIELD_INFO["mandatory"] eq true}<span class="redColor">*</span>{/if}
+										</label>
+										<div class="fuel-po-input-wrap">
+											<select class="inputElement select2" name="{$FIELD_MODEL->getFieldName()}" {if $FIELD_INFO["mandatory"] eq true} data-rule-required="true" {/if} >
+												{foreach $COMPANIES as $company}
+													<option value="{$company['id']}" {if $FIELD_MODEL->get('fieldvalue') == $company['id']}selected{/if}>{$company['name']}</option>
+												{/foreach}
+											</select>
+										</div>
 									</div>
 								</td>
-							</tr>
-							<tr>
-								<td colspan="2" style="height: 10px;"></td> <!-- Adjust height as needed -->
 							</tr>
 						{/if}
 					{/foreach}
 					</table>
-					<div style="text-align: center; margin-top:15px">
-						<button type="submit" class="btn btn-success saveButton" style="width: 90px; height: 40px; font-size: 16px;">Save</button>
-					</div>
+				</div>
+				<div class="fuel-po-footer">
+					<button type="submit" form="EditView" class="btn fuel-po-save">{vtranslate('LBL_SAVE', $MODULE)}</button>
 				</div>
 			</form>
+		</div>
 	</div>
-	<script>
-		const scrollableElement = document.getElementById('createFuelPORequestModalContent');
-
-		scrollableElement.addEventListener('wheel', function (event) {
-			event.preventDefault(); // Prevent default scrolling behavior
-			scrollableElement.scrollTop += event.deltaY * 0.1; // Adjust the multiplier for smaller steps
-		});
-	</script>
 {/if}
 {/strip}
+
+

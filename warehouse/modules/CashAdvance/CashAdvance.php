@@ -415,9 +415,9 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		return getHistory('HelpDesk',$query,$id);
 	}
 
-	function get_fleetmanagements($id, $cur_tab_id, $rel_tab_id, $actions=false) {
+	function get_liquidation($id, $cur_tab_id, $rel_tab_id, $actions=false) {
 		global $log, $singlepane_view,$currentModule,$current_user;
-		$log->debug("Entering get_fleetmanagements(".$id.") method ...");
+		$log->debug("Entering get_liquidation(".$id.") method ...");
 		$this_module = $currentModule;
 
 		$related_module = vtlib_getModuleNameById($rel_tab_id);
@@ -450,30 +450,30 @@ case when (vtiger_users.user_name not like '') then $userNameSql else vtiger_gro
 		$userNameSql = getSqlForNameInDisplayFormat(array('first_name'=>
 							'vtiger_users.first_name', 'last_name' => 'vtiger_users.last_name'), 'Users');
 		$query = "SELECT vtiger_crmentity.*,
-					vtiger_fleetmanagement.*,
+					vtiger_liquidation.*,
 					case when (vtiger_users.user_name not like '') then $userNameSql
 						else vtiger_groups.groupname end as user_name,
-						vtiger_fleetmanagementcf.*
-					FROM vtiger_fleetmanagement
+						vtiger_liquidationcf.*
+					FROM vtiger_liquidation
 					INNER JOIN vtiger_crmentity
-						ON vtiger_crmentity.crmid = vtiger_fleetmanagement.fleetmanagementid
-					INNER JOIN vtiger_fleetporequest
-						ON vtiger_fleetmanagement.fleetporequestid = vtiger_fleetporequest.fleetporequestid
+						ON vtiger_crmentity.crmid = vtiger_liquidation.liquidationid
+					LEFT JOIN vtiger_liquidationcf
+						ON vtiger_liquidation.liquidationid = vtiger_liquidationcf.liquidationid
 					LEFT JOIN vtiger_groups
-						ON vtiger_groups.groupid = vtiger_crmentity.smownerid
-					LEFT JOIN vtiger_fleetmanagementcf
-						ON vtiger_fleetmanagement.fleetmanagementid = vtiger_fleetmanagementcf.fleetmanagementid
+						ON vtiger_crmentity.smownerid = vtiger_groups.groupid
+					INNER JOIN vtiger_cashadvance
+						ON vtiger_cashadvance.cashadvanceid = vtiger_liquidation.cashadvanceid
 					LEFT JOIN vtiger_users
-						ON vtiger_users.id = vtiger_crmentity.smownerid
+						ON vtiger_crmentity.smownerid = vtiger_users.id
 					WHERE vtiger_crmentity.deleted = 0
-					AND vtiger_fleetporequest.fleetporequestid = ".$id;
+					AND vtiger_cashadvance.cashadvanceid = ".$id;
 
 		$return_value = GetRelatedList($this_module, $related_module, $other, $query, $button, $returnset);
 
 		if($return_value == null) $return_value = Array();
 		$return_value['CUSTOM_BUTTON'] = $button;
 
-		$log->debug("Exiting get_fleetmanagements method ...");
+		$log->debug("Exiting get_liquidation method ...");
 		return $return_value;
 	}
 

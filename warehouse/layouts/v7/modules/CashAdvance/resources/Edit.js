@@ -89,95 +89,81 @@ Vtiger_Edit_Js("CashAdvance_Edit_Js", {
         this.formValidatorInstance = editViewForm.vtValidate({
             submitHandler : function() {
                 editViewForm.find('.saveButton').attr('disabled',true);
+
+				$("input[name='requestor_approve']").prop('disabled', false);
+				$("input[name='supervisor_approve']").prop('disabled', false);
+				$("input[name='manager_approve']").prop('disabled', false);
+
 				return true;
             }
         });
     },
 
 	registerDefaultDisableFields: function () {
-		$("input[name='request_date']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		var readOnlyFieldStyle = {
+			'background-color': '#f8f9fa',
+			'color': '#495057',
+			'cursor': 'not-allowed',
+			'border': '1px solid #ced4da',
+			'box-shadow': 'inset 0 1px 1px rgba(0, 0, 0, 0.03)'
+		};
 
-		$('select[name="requestor_name"]').css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		var applyReadOnlyField = function (selector) {
+			var $field = $(selector);
+			if ($field.length === 0) {
+				return;
+			}
 
-		$("input[name='requestor_approved_date']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+			$field.css(readOnlyFieldStyle)
+				.prop('readonly', true)
+				.prop('disabled', false)
+				.attr('aria-readonly', 'true')
+				.off('focus click keydown mousedown');
 
-		$('select[name="supervisor_name"]').css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+			if ($field.is('input') && $field.hasClass('hasDatepicker')) {
+				$field.datepicker('destroy');
+			}
 
-		$("input[name='supervisor_approved_date']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+			var $select2Choice = $field.prev('.select2-container').find('.select2-choice');
+			if ($select2Choice.length) {
+				$select2Choice.css(readOnlyFieldStyle);
+				$select2Choice.find('.select2-arrow').css({
+					'background': '#f1f3f5',
+					'border-left': '1px solid #ced4da'
+				});
+				$select2Choice.find('.select2-chosen').css({
+					'color': '#495057'
+				});
+			}
+		};
 
-		$('select[name="manager_name"]').css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		[
+			"input[name='request_date']",
+			"select[name='requestor_name']",
+			"input[name='requestor_approved_date']",
+			"select[name='supervisor_name']",
+			"input[name='supervisor_approved_date']",
+			"select[name='manager_name']",
+			"input[name='manager_approved_date']"
+		].forEach(applyReadOnlyField);
 
-		$("input[name='manager_approved_date']").css({
-            'background-color': '#e9ecef', // Light gray background
-            'color': '#6c757d', // Muted text color
-            'cursor': 'not-allowed', // Show "not allowed" cursor
-            'border': '1px solid #d6d8db', // Lighter border
-        })
-        .prop('readonly', true)  // Make the input readonly to prevent typing
-        .prop('disabled', false) // Explicitly set disabled to false (needed for jQuery datepicker)
-        .datepicker('destroy') // Destroy the datepicker to disable it
-        .off('focus') // Disable focus event to prevent calendar popup
-        .off('click'); // Disable click event to prevent calendar popup
+		if ($("input[name='manager_approve']").is(":checked")) {
+			$("input[name='requestor_approve']").prop('disabled', true);
+			$("input[name='supervisor_approve']").prop('disabled', true);
+		}
+		else if ($("input[name='supervisor_approve']").is(":checked")) {
+			$("input[name='requestor_approve']").prop('disabled', true);
+			$("input[name='manager_approve']").prop('disabled', false);
+		}
+		else if ($("input[name='requestor_approve']").is(":checked")) {
+			$("input[name='supervisor_approve']").prop('disabled', false);
+			$("input[name='manager_approve']").prop('disabled', true);
+		}
+		else {
+			$("input[name='requestor_approve']").prop('disabled', false);
+			$("input[name='supervisor_approve']").prop('disabled', true);
+			$("input[name='manager_approve']").prop('disabled', true);
+		}
 	},
 
 	registerDefaultFieldEvents: function () {
@@ -207,20 +193,54 @@ Vtiger_Edit_Js("CashAdvance_Edit_Js", {
 			var approvedByNameFieldName = '';
 			var approvedByRoleFieldName = '';
 			var approvedByDateFieldName = '';
-			if (approveFieldName == 'requestor_approve') {
-				approvedByNameFieldName = 'requestor_name';
-				approvedByRoleFieldName = 'requestor_role';
-				approvedByDateFieldName = 'requestor_approved_date';
+
+			if (approveFieldName == 'manager_approve') {
+				approvedByNameFieldName = 'manager_name';
+				approvedByRoleFieldName = 'manager_role';
+				approvedByDateFieldName = 'manager_approved_date';
+
+				if ($(this).is(":checked")) {
+					$("input[name='requestor_approve']").prop('disabled', true);
+					$("input[name='supervisor_approve']").prop('disabled', true);
+					$("input[name='manager_approve']").prop('disabled', false);
+				}
+				else {
+					$("input[name='requestor_approve']").prop('disabled', true);
+					$("input[name='supervisor_approve']").prop('disabled', false);
+					$("input[name='manager_approve']").prop('disabled', false);
+				}
 			}
 			else if (approveFieldName == 'supervisor_approve') {
 				approvedByNameFieldName = 'supervisor_name';
 				approvedByRoleFieldName = 'supervisor_role';
 				approvedByDateFieldName = 'supervisor_approved_date';
+
+				if ($(this).is(":checked")) {
+					$("input[name='requestor_approve']").prop('disabled', true);
+					$("input[name='supervisor_approve']").prop('disabled', false);
+					$("input[name='manager_approve']").prop('disabled', false);
+				}
+				else {
+					$("input[name='requestor_approve']").prop('disabled', false);
+					$("input[name='supervisor_approve']").prop('disabled', false);
+					$("input[name='manager_approve']").prop('disabled', true);
+				}
 			}
-			else if (approveFieldName == 'manager_approve') {
-				approvedByNameFieldName = 'manager_name';
-				approvedByRoleFieldName = 'manager_role';
-				approvedByDateFieldName = 'manager_approved_date';
+			else if (approveFieldName == 'requestor_approve') {
+				approvedByNameFieldName = 'requestor_name';
+				approvedByRoleFieldName = 'requestor_role';
+				approvedByDateFieldName = 'requestor_approved_date';
+
+				if ($(this).is(":checked")) {
+					$("input[name='requestor_approve']").prop('disabled', false);
+					$("input[name='supervisor_approve']").prop('disabled', false);
+					$("input[name='manager_approve']").prop('disabled', true);
+				}
+				else {
+					$("input[name='requestor_approve']").prop('disabled', false);
+					$("input[name='supervisor_approve']").prop('disabled', true);
+					$("input[name='manager_approve']").prop('disabled', true);
+				}
 			}
 
 			var approvedByFieldValue = 0;

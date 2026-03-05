@@ -96,7 +96,7 @@ class Inventory_GetTaxes_Action extends Vtiger_Action_Controller {
 				$classList[$id] = $recordModel->get('servicecategory') ? $recordModel->get('servicecategory') : '';
 				$unitOfMeasureList[$id] = $recordModel->get('service_usageunit') ? $recordModel->get('service_usageunit') : '';
 
-				$productCodeList[$id] = '';
+				$productSerialNumberList[$id] = $recordModel->get('cf_861') ? $recordModel->get('cf_861') : '';
 			}
 		}
 

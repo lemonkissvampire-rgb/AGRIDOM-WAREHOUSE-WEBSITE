@@ -26,6 +26,10 @@ class MaterialsReceivingReport_GetTaxes_Action extends Inventory_GetTaxes_Action
 		$namesList = $purchaseCostsList = $taxesList = $listPricesList = $listPriceValuesList = array();
 		$descriptionsList = $quantitiesList = $imageSourcesList = $productIdsList = $baseCurrencyIdsList = array();
 
+		$classList = [];
+
+		$productSerialNumberList = [];
+
 		foreach($idList as $id) {
 			$recordModel = Vtiger_Record_Model::getInstanceById($id);
 			$taxes = $recordModel->getTaxes();
@@ -57,6 +61,13 @@ class MaterialsReceivingReport_GetTaxes_Action extends Inventory_GetTaxes_Action
 				$productIdsList[] = $id;
 			}
 
+			if ($recordModel->getModuleName() == 'Products') {
+				$classList[$id] = $recordModel->get('productcategory') ? $recordModel->get('productcategory') : '';
+				$unitOfMeasureList[$id] = $recordModel->get('usageunit') ? $recordModel->get('usageunit') : '';
+
+				$productSerialNumberList[$id] = $recordModel->get('productcode') ? $recordModel->get('productcode') : '';
+			}
+
 		}
 
 		if ($productIdsList) {
@@ -78,7 +89,9 @@ class MaterialsReceivingReport_GetTaxes_Action extends Inventory_GetTaxes_Action
 								'description'			=> $descriptionsList[$id],
 								'baseCurrencyId'		=> $baseCurrencyIdsList[$id],
 								'quantityInStock'		=> $quantitiesList[$id],
-								'imageSource'			=> $imageSourcesList[$id]
+								'class'					=> $classList[$id],
+								'imageSource'			=> $imageSourcesList[$id],
+								'productSerialNumber'	=> $productSerialNumberList[$id]
 					);
 
 			$info[] = array($id => $resultData);
